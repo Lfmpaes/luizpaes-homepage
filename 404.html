@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#131313">
+  <link rel="preload" href="/assets/fonts/geist-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>404 — Page Not Found | Luiz Paes</title>
+  <style>
+    @font-face {
+      font-family: "Geist";
+      src: url("/assets/fonts/geist-latin-v1.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #131313;
+      --canvas: #0e0e0e;
+      --surface-2: #201f1f;
+      --accent: #06b6d4;
+      --accent-bright: #4cd7f6;
+      --headline: #e5e2e1;
+      --body: #bcc9cd;
+      --border: #3d494c;
+      --border-strong: #5a6c72;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--body);
+      font-family: "Geist", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    svg { display: block; width: 20px; height: 20px; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 100;
+      padding: 8px 16px;
+      background: var(--accent-bright);
+      color: #003640;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus-visible {
+      transform: translateY(0);
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background-image: radial-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .topbar,
+    .footer {
+      background: var(--bg);
+      border-color: var(--border);
+      border-style: solid;
+    }
+
+    .topbar { border-width: 0 0 1px; }
+    .footer { border-width: 1px 0 0; }
+
+    .bar-inner {
+      width: min(100%, 640px);
+      min-height: 64px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      border-radius: 4px;
+      color: var(--accent-bright);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .brand svg { color: var(--accent); }
+    .brand:hover { color: var(--headline); }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 12px;
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 4px;
+      border-bottom: 2px solid transparent;
+      border-radius: 2px;
+      color: var(--body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--accent-bright);
+    }
+
+    .main {
+      width: min(100%, 640px);
+      margin: 0 auto;
+      padding: 64px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .terminal {
+      width: 100%;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    .terminal-bar {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      opacity: 0.55;
+    }
+
+    .term-name {
+      margin-left: auto;
+      color: rgba(188, 201, 205, 0.65);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .terminal-body {
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .code {
+      margin: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--headline);
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .message {
+      max-width: 440px;
+      margin: 0;
+      color: var(--body);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--headline);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .button:hover { border-color: var(--accent); }
+
+    .primary {
+      background: var(--accent-bright);
+      border-color: var(--accent-bright);
+      color: #003640;
+    }
+
+    .primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .footer .bar-inner {
+      min-height: 72px;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .copyright {
+      color: rgba(188, 201, 205, 0.8);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 640px) {
+      .bar-inner { min-height: 56px; }
+      .brand { font-size: 16px; }
+      .nav a { min-height: 44px; }
+      .main { justify-content: flex-start; padding: 32px 16px 38px; }
+      .terminal-body { padding: 32px 24px 36px; }
+      h1 { font-size: 24px; }
+      .message { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="topbar">
+      <div class="bar-inner">
+        <a class="brand" href="/">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m7 9 3 3-3 3"/><path d="M12 15h5"/></svg>
+          <span>luizpaes.dev</span>
+        </a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="/">Home</a>
+          <a href="/projects">Projects</a>
+          <a href="/contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="main">
+      <section class="terminal" aria-labelledby="error-title">
+        <div class="terminal-bar" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="term-name">404.sh</span>
+        </div>
+        <div class="terminal-body">
+          <p class="code">Error 404</p>
+          <h1 id="error-title">404 — Page not found</h1>
+          <p class="message">The page you are looking for does not exist or may have been moved.</p>
+          <div class="actions">
+            <a class="button primary" href="/">Back to home</a>
+            <a class="button" href="/projects">See projects</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="bar-inner">
+        <span class="copyright">© 2026 Luiz Paes</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

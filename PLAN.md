@@ -1,3 +1,5 @@
+> **Historical document — superseded.** This is the initial v1 plan for a two-page site (`index.html` and `contact.html`). The current implementation is described in [`AGENTS.md`](./AGENTS.md): three main pages (`index.html`, `projects.html`, `contact.html`) plus `404.html`, Vercel infrastructure (`vercel.json`, `.vercelignore`), technical SEO (`robots.txt`, `sitemap.xml`, Open Graph image), and versioned assets. Keep this file for historical context only; do not treat the file names, URLs, or scope below as the current architecture.
+
 # Luiz Paes Static Homepage Plan
 
 ## Summary

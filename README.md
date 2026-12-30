@@ -4,7 +4,7 @@
   <tr>
     <td>
 
-<pre>● ● ●                                      profile.sh</pre>
+<pre>● ● ●                                      home.sh</pre>
 
 # Luiz Paes
 
@@ -35,10 +35,33 @@ solutions with a focus on scalability and technical precision.
   ·
   <a href="mailto:hello@luizpaes.dev">Email</a>
   ·
-  <a href="https://x.com/Lfmpaes">Twitter</a>
+  <a href="https://x.com/Lfmpaes">X</a>
   ·
   <a href="https://instagram.com/Lfmpaes">Instagram</a>
 </p>
+
+---
+
+### Projects
+
+- **[KLyric](https://klyric.luizpaes.dev)** — Synchronized lyrics in your Linux desktop bar. ([source](https://github.com/Lfmpaes/klyric))
+- **[HomeStock](https://homestock.luizpaes.dev)** — Self-hosted household inventory and shopping list. ([source](https://github.com/Lfmpaes/homestock))
+
+<p align="center">
+  <a href="https://www.luizpaes.dev/projects">View all projects →</a>
+</p>
+
+---
+
+### Local development
+
+Static site with no build step. Serve the repository root with:
+
+```bash
+python3 -m http.server 4173
+```
+
+Then open `http://localhost:4173/` (locally use `projects.html` and `contact.html`; Vercel clean URLs serve `/projects` and `/contact` in production).
 
     </td>
   </tr>
