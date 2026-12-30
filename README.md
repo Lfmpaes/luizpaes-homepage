@@ -12,7 +12,7 @@
 
 ---
 
-I build software and open-source tools, with AI agents as part of my workflow.
+I build small, sharp software and open-source tools for everyday problems.
 
 <p align="center">
   <img alt="Oracle SQL" src="https://img.shields.io/badge/ORACLE%20SQL-111827?style=flat-square&labelColor=111827&color=111827&logoColor=06b6d4">
@@ -47,18 +47,6 @@ I build software and open-source tools, with AI agents as part of my workflow.
 <p align="center">
   <a href="https://www.luizpaes.dev/projects">View all projects →</a>
 </p>
-
----
-
-### Local development
-
-Static site with no build step. Serve the repository root with:
-
-```bash
-python3 -m http.server 4173
-```
-
-Then open `http://localhost:4173/` (locally use `projects.html` and `contact.html`; Vercel clean URLs serve `/projects` and `/contact` in production).
 
     </td>
   </tr>
