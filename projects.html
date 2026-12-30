@@ -3,13 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131313">
   <meta name="description" content="Projects by Luiz Paes: KLyric, synchronized lyrics for the Linux desktop, and HomeStock, a self-hosted household inventory.">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://www.luizpaes.dev/projects">
+  <meta property="og:site_name" content="Luiz Paes">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects | Luiz Paes">
+  <meta property="og:description" content="Projects by Luiz Paes: KLyric, synchronized lyrics for the Linux desktop, and HomeStock, a self-hosted household inventory.">
+  <meta property="og:url" content="https://www.luizpaes.dev/projects">
+  <meta property="og:image" content="https://www.luizpaes.dev/assets/img/og-image-v1.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Luiz Paes — Software Developer, luizpaes.dev">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Projects | Luiz Paes">
+  <meta name="twitter:description" content="Projects by Luiz Paes: KLyric, synchronized lyrics for the Linux desktop, and HomeStock, a self-hosted household inventory.">
+  <meta name="twitter:image" content="https://www.luizpaes.dev/assets/img/og-image-v1.png">
+  <link rel="preload" href="/assets/fonts/geist-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <title>Projects | Luiz Paes</title>
   <style>
     @font-face {
       font-family: "Geist";
-      src: url("./assets/fonts/geist-latin-wght-normal.woff2") format("woff2");
+      src: url("/assets/fonts/geist-latin-v1.woff2") format("woff2");
       font-weight: 100 900;
       font-style: normal;
       font-display: swap;
@@ -18,14 +34,13 @@
     :root {
       --bg: #131313;
       --canvas: #0e0e0e;
-      --surface: #111827;
       --surface-2: #201f1f;
       --accent: #06b6d4;
       --accent-bright: #4cd7f6;
       --headline: #e5e2e1;
       --body: #bcc9cd;
       --border: #3d494c;
-      --border-muted: #1f2937;
+      --border-strong: #5a6c72;
       color-scheme: dark;
     }
 
@@ -45,6 +60,43 @@
 
     a { color: inherit; }
     svg { display: block; width: 20px; height: 20px; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 100;
+      padding: 8px 16px;
+      background: var(--accent-bright);
+      color: #003640;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus-visible {
+      transform: translateY(0);
+    }
 
     .page {
       min-height: 100vh;
@@ -66,19 +118,22 @@
 
     .bar-inner {
       width: min(100%, 640px);
-      height: 64px;
+      min-height: 64px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 8px 16px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 8px 16px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      min-height: 44px;
+      border-radius: 4px;
       color: var(--accent-bright);
       font-size: 18px;
       font-weight: 700;
@@ -86,14 +141,23 @@
       text-decoration: none;
     }
 
+    .brand svg { color: var(--accent); }
+    .brand:hover { color: var(--headline); }
+
     .nav {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 4px 12px;
     }
 
-    .nav a,
-    .footer a {
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 4px;
+      border-bottom: 2px solid transparent;
+      border-radius: 2px;
       color: var(--body);
       font-size: 12px;
       font-weight: 600;
@@ -102,21 +166,15 @@
       text-transform: uppercase;
     }
 
-    .footer a {
-      letter-spacing: 0;
-      text-transform: none;
-      text-decoration: underline;
-      text-underline-offset: 4px;
+    .nav a[aria-current="page"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
     }
 
     .nav a:hover,
-    .nav a:focus-visible,
-    .footer a:hover,
-    .footer a:focus-visible {
+    .nav a:focus-visible {
       color: var(--accent-bright);
     }
-
-    .nav [aria-current="page"] { color: var(--accent); }
 
     .main {
       width: min(100%, 640px);
@@ -146,10 +204,33 @@
       color: var(--body);
       font-size: 13px;
       line-height: 1.4;
-      font-family: "Geist", monospace;
     }
 
+    .jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .jump-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 4px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--accent-bright);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .jump-links a:hover { border-color: var(--accent); }
+
     .terminal {
+      width: 100%;
       background: var(--canvas);
       border: 1px solid var(--border);
     }
@@ -179,8 +260,10 @@
       line-height: 1.4;
     }
 
+    picture { display: block; }
 
     .shot {
+      aspect-ratio: 1276 / 720;
       display: block;
       width: 100%;
       height: auto;
@@ -252,7 +335,9 @@
       gap: 24px;
     }
 
-    .heading {
+    .project-header {
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       gap: 16px;
@@ -314,7 +399,7 @@
       gap: 8px;
       min-height: 44px;
       padding: 10px 16px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 4px;
       color: var(--headline);
       font-size: 14px;
@@ -327,25 +412,21 @@
 
     .button:hover { border-color: var(--accent); }
 
-    .button:focus-visible {
-      outline: 2px solid var(--accent-bright);
-      outline-offset: 3px;
-    }
-
     .primary {
       background: var(--accent-bright);
       border-color: var(--accent-bright);
       color: #003640;
     }
 
-    .primary:hover { background: var(--accent); }
+    .primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
 
     .footer .bar-inner {
-      height: auto;
       min-height: 72px;
       justify-content: center;
-      padding-top: 18px;
-      padding-bottom: 18px;
+      padding: 16px;
     }
 
     .copyright {
@@ -355,85 +436,104 @@
     }
 
     @media (max-width: 640px) {
-      .page { display: block; }
-      .bar-inner { height: 56px; }
+      .bar-inner { min-height: 56px; }
       .brand { font-size: 16px; }
-      .nav a:first-child { display: none; }
-      .nav a { padding: 12px 0; }
-      .main { padding: 32px 16px 38px; }
+      .nav a { min-height: 44px; }
+      .main { justify-content: flex-start; padding: 32px 16px 38px; }
       .intro { text-align: left; }
+      .jump-links { justify-content: flex-start; }
+      .jump-links a { min-height: 44px; }
       h1 { font-size: 24px; }
+      h2 { font-size: 20px; }
+      .project-header { padding: 20px; }
+      .shot { aspect-ratio: 852 / 720; }
+      .shelf ul { grid-template-columns: repeat(3, 1fr); row-gap: 16px; }
       .shelf { padding: 24px 12px 20px; }
       .shelf-title { margin: 0 4px 20px; font-size: 24px; }
       .shelf svg { height: 72px; border-bottom-width: 4px; }
       .stock b { font-size: 16px; }
       .terminal-body { padding: 24px 20px; }
       .description { font-size: 14px; }
-      .button { flex: 1 1 auto; }
+    }
+
+    @media (max-width: 480px) {
+      .actions { flex-direction: column; }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="page">
     <header class="topbar">
       <div class="bar-inner">
-        <a class="brand" href="./" aria-label="Luiz Paes homepage">
+        <a class="brand" href="/">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m7 9 3 3-3 3"/><path d="M12 15h5"/></svg>
           <span>luizpaes.dev</span>
         </a>
         <nav class="nav" aria-label="Primary navigation">
-          <a href="./">Home</a>
-          <a href="./projects.html" aria-current="page">Projects</a>
-          <a href="./contact.html">Contact</a>
+          <a href="/">Home</a>
+          <a href="/projects" aria-current="page">Projects</a>
+          <a href="/contact">Contact</a>
         </nav>
       </div>
     </header>
 
-    <main class="main">
+    <main id="main" class="main">
       <section class="intro" aria-labelledby="projects-title">
         <h1 id="projects-title">Projects</h1>
         <p class="subtitle">Open-source software I design, build and maintain.</p>
+        <nav class="jump-links" aria-label="Projects on this page">
+          <a href="#klyric">KLyric</a>
+          <a href="#homestock">HomeStock</a>
+        </nav>
       </section>
 
-      <article class="terminal" aria-labelledby="klyric-title">
+      <article id="klyric" class="terminal" aria-labelledby="klyric-title">
         <div class="terminal-bar" aria-hidden="true">
           <span class="dot"></span>
           <span class="dot"></span>
           <span class="dot"></span>
           <span class="term-name">klyric.sh</span>
         </div>
+        <header class="project-header">
+          <svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="2" y="2" width="60" height="60" rx="5" fill="#111827" stroke="#3d494c" stroke-width="2" /><path d="m12 23 7 7-7 7m12 0h8M43 18v19m0-19 9-3" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="40" cy="39" rx="5" ry="3.5" fill="#06b6d4" transform="rotate(-15 40 39)" /><path d="M12 46h28M12 52h20" stroke="#3d494c" stroke-width="2" stroke-linecap="round" /></svg>
+          <div>
+            <h2 id="klyric-title">KLyric</h2>
+            <p class="tagline">Synchronized lyrics in your desktop bar</p>
+          </div>
+        </header>
         <picture>
-          <source media="(max-width: 640px)" srcset="./assets/img/klyric-desktop-narrow.webp" width="852" height="720">
-          <img class="shot" src="./assets/img/klyric-desktop.webp" width="1276" height="720" fetchpriority="high" alt="KLyric on a KDE Plasma desktop: the panel shows the current lyric line, and the open popup shows it among the lines around it, with the album cover and song progress.">
+          <source media="(max-width: 640px)" srcset="/assets/img/klyric-desktop-narrow-v1.webp" width="852" height="720">
+          <img class="shot" src="/assets/img/klyric-desktop-v1.webp" width="1276" height="720" fetchpriority="high" alt="KLyric on a KDE Plasma desktop: the panel shows the current lyric line, and the open popup shows it among the lines around it, with the album cover and song progress.">
         </picture>
         <div class="terminal-body">
-          <div class="heading">
-            <svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="2" y="2" width="60" height="60" rx="5" fill="#111827" stroke="#3d494c" stroke-width="2" /><path d="m12 23 7 7-7 7m12 0h8M43 18v19m0-19 9-3" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="40" cy="39" rx="5" ry="3.5" fill="#06b6d4" transform="rotate(-15 40 39)" /><path d="M12 46h28M12 52h20" stroke="#3d494c" stroke-width="2" stroke-linecap="round" /></svg>
-            <div>
-              <h2 id="klyric-title">KLyric</h2>
-              <p class="tagline">Synchronized lyrics in your desktop bar</p>
-            </div>
-          </div>
-          <p class="description">KLyric puts the current line of the song you’re playing in Cider, an Apple Music client, right in your Linux desktop bar. A Cider plugin reads the lyrics, a local bridge passes them on, and a native widget draws them. Lyrics are never saved to disk.</p>
+          <p class="description">Follow the current line of a song in your Linux desktop bar without saving lyrics to disk. KLyric connects to Cider, an Apple Music client, through a plugin, a local bridge and a native widget.</p>
           <dl class="facts">
             <div><dt>Runs on</dt><dd>KDE Plasma 6 and Omarchy</dd></div>
             <div><dt>Built with</dt><dd>TypeScript, Bun, QML</dd></div>
             <div><dt>License</dt><dd>MIT</dd></div>
           </dl>
           <div class="actions">
-            <a class="button primary" href="https://klyric.luizpaes.dev" target="_blank" rel="noopener noreferrer">Visit KLyric <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="button" href="https://github.com/Lfmpaes/klyric" target="_blank" rel="noopener noreferrer" aria-label="KLyric source code on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.21 23.9c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.61-5.49 5.91.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg> Source code</a>
+            <a class="button primary" href="https://klyric.luizpaes.dev" target="_blank" rel="noopener noreferrer">Visit KLyric<span class="sr-only"> (opens in a new tab)</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="button" href="https://github.com/Lfmpaes/klyric" target="_blank" rel="noopener noreferrer" aria-label="KLyric source code on GitHub (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.21 23.9c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.61-5.49 5.91.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg> Source code</a>
           </div>
         </div>
       </article>
 
-      <article class="terminal" aria-labelledby="homestock-title">
+      <article id="homestock" class="terminal" aria-labelledby="homestock-title">
         <div class="terminal-bar" aria-hidden="true">
           <span class="dot"></span>
           <span class="dot"></span>
           <span class="dot"></span>
           <span class="term-name">homestock.sh</span>
         </div>
+        <header class="project-header">
+          <svg class="logo" aria-hidden="true" viewBox="64 64 896 896"><rect x="64" y="64" width="896" height="896" rx="250" fill="#fbe28a"/><path transform="translate(200 200) scale(26)" fill="#3d1837" d="M21 2h-1v6h2V3a1 1 0 0 0-1-1ZM20 10h2v6h-2zM20 22h1a1 1 0 0 0 1-1v-3h-2ZM2 21a1 1 0 0 0 1 1h15v-4H2ZM9 2H3a1 1 0 0 0-1 1v13h7ZM7 10a1 1 0 0 1-2 0V8a1 1 0 0 1 2 0ZM11 16h7V2h-7Zm2-8a1 1 0 0 1 2 0v2a1 1 0 0 1-2 0Z"/></svg>
+          <div>
+            <h2 id="homestock-title">HomeStock</h2>
+            <p class="tagline">Self-hosted household inventory</p>
+          </div>
+        </header>
         <div class="shelf">
           <p class="shelf-title">You already have paprika.</p>
           <ul aria-label="Sample HomeStock shelf">
@@ -464,22 +564,15 @@
           </ul>
         </div>
         <div class="terminal-body">
-          <div class="heading">
-            <svg class="logo" aria-hidden="true" viewBox="64 64 896 896"><rect x="64" y="64" width="896" height="896" rx="250" fill="#fbe28a"/><path transform="translate(200 200) scale(26)" fill="#3d1837" d="M21 2h-1v6h2V3a1 1 0 0 0-1-1ZM20 10h2v6h-2zM20 22h1a1 1 0 0 0 1-1v-3h-2ZM2 21a1 1 0 0 0 1 1h15v-4H2ZM9 2H3a1 1 0 0 0-1 1v13h7ZM7 10a1 1 0 0 1-2 0V8a1 1 0 0 1 2 0ZM11 16h7V2h-7Zm2-8a1 1 0 0 1 2 0v2a1 1 0 0 1-2 0Z"/></svg>
-            <div>
-              <h2 id="homestock-title">HomeStock</h2>
-              <p class="tagline">Self-hosted household inventory</p>
-            </div>
-          </div>
           <p class="description">HomeStock keeps track of groceries, pantry staples and everyday supplies: what’s on the shelf, what expires next and what to buy. The shopping list fills itself as things run low, and all your data stays on your own server.</p>
           <dl class="facts">
-            <div><dt>Runs on</dt><dd>Docker, or Bun with Node.js; installs as a PWA</dd></div>
+            <div><dt>Runs on</dt><dd>Docker, or Bun / Node.js; installs as a PWA</dd></div>
             <div><dt>Built with</dt><dd>TypeScript, Next.js, SQLite</dd></div>
             <div><dt>License</dt><dd>GPLv3</dd></div>
           </dl>
           <div class="actions">
-            <a class="button primary" href="https://homestock.luizpaes.dev" target="_blank" rel="noopener noreferrer">Visit HomeStock <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="button" href="https://github.com/Lfmpaes/homestock" target="_blank" rel="noopener noreferrer" aria-label="HomeStock source code on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.21 23.9c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.61-5.49 5.91.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg> Source code</a>
+            <a class="button primary" href="https://homestock.luizpaes.dev" target="_blank" rel="noopener noreferrer">Visit HomeStock<span class="sr-only"> (opens in a new tab)</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="button" href="https://github.com/Lfmpaes/homestock" target="_blank" rel="noopener noreferrer" aria-label="HomeStock source code on GitHub (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.21 23.9c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.61-5.49 5.91.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg> Source code</a>
           </div>
         </div>
       </article>

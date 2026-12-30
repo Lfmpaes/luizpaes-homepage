@@ -1,29 +1,19 @@
-# AGENTS.md — homepage-vshell
+# AGENTS.md — luizpaes-homepage
 
-## Identity
-Personal homepage / digital business card for **Luiz Paes** — a fast-loading static page with social links and contact info.
+Personal static site for **Luiz Paes** (`https://www.luizpaes.dev`).
 
-## Core directive
-- **Speed is the #1 priority.** Every byte, font, script, and image must be justified. No unnecessary dependencies.
-- Use the design prototypes in `/stitch-design` as the visual reference. The "Terminal Monolith" aesthetic: dark theme, cyan accent, Geist font, terminal-window card motif.
+## Non-negotiable rules
+- **Speed first:** plain HTML5, inline critical CSS, **zero JavaScript**, no frameworks, no build step, no external CDNs.
+- **Root-relative paths:** always use `/`, `/projects`, `/contact`, `/favicon.svg`, and `/assets/...` (Vercel `cleanUrls: true`, also required for nested `404.html` routes).
+- **Versioned assets:** `/assets/*` is cached with `immutable` (`1 year`). Bump `-v1` → `-v2` in filenames whenever an asset changes.
 
-## Design system (from `stitch-design/terminal_monolith/DESIGN.md`)
-- **Colors:** `#131313` (bg), `#111827` (surface), `#06b6d4` (cyan accent), `#e5e2e1` (headlines), `#bcc9cd` (body)
-- **Typography:** Geist font — 32px headlines (desktop), 24px (mobile), 14px body, 12px labels, 13px code
-- **Layout:** Max 640px container, tight spacing, 4px baseline grid
-- **Shapes:** 4px radius small elements, 8px containers, no pills
-- **Elevation:** Flat 2D — no shadows, no glass. Surface separation via tonal layers and 1px borders.
+## Structure
+- `index.html`, `projects.html`, `contact.html`, `404.html` — all share the same base CSS tokens, `@font-face` (Geist), skip link, header/nav/footer, and `a:focus-visible` (`2px solid #4cd7f6`, `3px` offset). Keep the base block identical across all four pages.
+- `assets/fonts/geist-latin-v1.woff2` — single self-hosted variable font (`100 900`, `font-display: swap`, preloaded).
+- `assets/img/` — WebP images + `og-image-v1.png` (`1200×630`).
+- `vercel.json`, `.vercelignore`, `robots.txt`, `sitemap.xml` — Vercel headers (`CSP` with `script-src 'none'`), cache rules, and SEO.
 
-## Current state (pre-build)
-No `index.html`, no `package.json`, no build tools yet. Prototypes use Tailwind via CDN. Final build should eliminate CDN dependencies for speed — inline critical CSS, self-host fonts, minimal JS.
-
-## Stitch design screens
-- `stitch-design/luiz_paes_personal_homepage_terminal_desktop/code.html` — desktop homepage
-- `stitch-design/luiz_paes_personal_homepage_terminal_mobile/code.html` — mobile homepage
-- `stitch-design/luiz_paes_contact_desktop/code.html` — desktop contact page
-- `stitch-design/luiz_paes_contact_mobile/code.html` — mobile contact page
-- `stitch-design/terminal_monolith/DESIGN.md` — full design token reference
-
-## Notes
-- `/stitch-design` is gitignored (design artifacts, not source code).
-- No commits yet on `main`.
+## Design system ("Terminal Monolith")
+- **Colors:** `#131313` bg, `#0e0e0e` canvas, `#111827` surface, `#201f1f` surface-2, `#06b6d4` accent, `#4cd7f6` accent-bright, `#e5e2e1` headline, `#bcc9cd` body, `#3d494c` border, `#5a6c72` border-strong.
+- **Layout:** flat 2D (no shadows/glass), `640px` max `.main` with `16px` horizontal padding (`608px` `.terminal` on desktop), 4px grid, `4px` radius on controls/badges (no pills), square corners on `.terminal`. Keep `.page` as `grid` on mobile so the footer stays anchored.
+- **Typography:** Geist — `32px` H1 desktop / `24px` mobile, `16px` intro/descriptions desktop (`14px` mobile), `14px` base, `12px` uppercase labels.

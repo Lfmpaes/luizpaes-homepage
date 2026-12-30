@@ -4,18 +4,15 @@
   <tr>
     <td>
 
-<pre>● ● ●                                      profile.sh</pre>
+<pre>● ● ●                                      home.sh</pre>
 
 # Luiz Paes
 
 ### Software Developer
 
-<sub><em>Backend • Microservices • DevOps • AI-Agent Integration</em></sub>
-
 ---
 
-I build reliable web applications, backend services, and developer-focused
-solutions with a focus on scalability and technical precision.
+I build small, sharp software and open-source tools for everyday problems.
 
 <p align="center">
   <img alt="Oracle SQL" src="https://img.shields.io/badge/ORACLE%20SQL-111827?style=flat-square&labelColor=111827&color=111827&logoColor=06b6d4">
@@ -35,9 +32,20 @@ solutions with a focus on scalability and technical precision.
   ·
   <a href="mailto:hello@luizpaes.dev">Email</a>
   ·
-  <a href="https://x.com/Lfmpaes">Twitter</a>
+  <a href="https://x.com/Lfmpaes">X</a>
   ·
   <a href="https://instagram.com/Lfmpaes">Instagram</a>
+</p>
+
+---
+
+### Projects
+
+- **[KLyric](https://klyric.luizpaes.dev)** — Synchronized lyrics in your Linux desktop bar. ([source](https://github.com/Lfmpaes/klyric))
+- **[HomeStock](https://homestock.luizpaes.dev)** — Self-hosted household inventory and shopping list. ([source](https://github.com/Lfmpaes/homestock))
+
+<p align="center">
+  <a href="https://www.luizpaes.dev/projects">View all projects →</a>
 </p>
 
     </td>
