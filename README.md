@@ -10,12 +10,9 @@
 
 ### Software Developer
 
-<sub><em>Backend • Microservices • DevOps • AI-Agent Integration</em></sub>
-
 ---
 
-I build reliable web applications, backend services, and developer-focused
-solutions with a focus on scalability and technical precision.
+I build software and open-source tools, with AI agents as part of my workflow.
 
 <p align="center">
   <img alt="Oracle SQL" src="https://img.shields.io/badge/ORACLE%20SQL-111827?style=flat-square&labelColor=111827&color=111827&logoColor=06b6d4">

@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131313">
   <title>Luiz Paes | Software Developer</title>
-  <meta name="description" content="Luiz Paes is a software developer working on backend services, microservices, DevOps and AI-agent integration, and the maker of KLyric and HomeStock.">
+  <meta name="description" content="Luiz Paes is a software developer building software and open-source tools like KLyric and HomeStock, with AI agents as part of his workflow.">
   <link rel="canonical" href="https://www.luizpaes.dev/">
   <link rel="preload" href="/assets/fonts/geist-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:site_name" content="Luiz Paes">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Luiz Paes | Software Developer">
-  <meta property="og:description" content="Luiz Paes is a software developer working on backend services, microservices, DevOps and AI-agent integration, and the maker of KLyric and HomeStock.">
+  <meta property="og:description" content="Luiz Paes is a software developer building software and open-source tools like KLyric and HomeStock, with AI agents as part of his workflow.">
   <meta property="og:url" content="https://www.luizpaes.dev/">
   <meta property="og:image" content="https://www.luizpaes.dev/assets/img/og-image-v1.png">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Luiz Paes — Software Developer, luizpaes.dev">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Luiz Paes | Software Developer">
-  <meta name="twitter:description" content="Luiz Paes is a software developer working on backend services, microservices, DevOps and AI-agent integration, and the maker of KLyric and HomeStock.">
+  <meta name="twitter:description" content="Luiz Paes is a software developer building software and open-source tools like KLyric and HomeStock, with AI agents as part of his workflow.">
   <meta name="twitter:image" content="https://www.luizpaes.dev/assets/img/og-image-v1.png">
   <script type="application/ld+json">
   {
@@ -51,7 +51,6 @@
       --canvas: #0e0e0e;
       --surface: #111827;
       --surface-2: #201f1f;
-      --surface-3: #2a2a2a;
       --accent: #06b6d4;
       --accent-bright: #4cd7f6;
       --headline: #e5e2e1;
@@ -234,21 +233,24 @@
       line-height: 1.4;
     }
 
-    .terminal-body {
-      padding: 40px 40px 48px;
+    .profile {
+      padding: 32px 32px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .identity {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      text-align: center;
-      gap: 24px;
+      gap: 16px;
     }
 
     .avatar {
-      width: 96px;
-      height: 96px;
+      flex: none;
+      width: 64px;
+      height: 64px;
       display: block;
       overflow: hidden;
-      background: var(--surface-3);
+      background: var(--surface-2);
       border: 1px solid rgba(6, 182, 212, 0.45);
       border-radius: 8px;
     }
@@ -265,128 +267,105 @@
       color: var(--headline);
       font-size: 32px;
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.15;
       letter-spacing: 0;
     }
 
     .role {
-      margin: 4px 0 8px;
+      margin: 4px 0 0;
       color: var(--accent-bright);
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 700;
-      line-height: 1.4;
-    }
-
-    .specialties {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 4px 16px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-
-    .rule {
-      width: 48px;
-      height: 1px;
-      background: rgba(61, 73, 76, 0.7);
+      line-height: 1.35;
     }
 
     .intro {
-      max-width: 480px;
-      margin: 0;
+      margin: 20px 0 0;
       color: var(--body);
       font-size: 16px;
-      line-height: 1.7;
+      line-height: 1.6;
     }
 
-    .intro a {
-      color: var(--headline);
-      text-decoration-color: var(--accent);
-      text-underline-offset: 4px;
-    }
-
-    .intro a:hover { color: var(--accent-bright); }
-
-    .badges {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 12px;
+    .projects-list {
       margin: 0;
       padding: 0;
       list-style: none;
     }
 
-    .badge {
-      min-height: 28px;
-      display: flex;
+    .project-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
       align-items: center;
-      justify-content: center;
-      padding: 4px 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 10px 16px;
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
-      color: var(--headline);
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1;
+      gap: 12px;
+      min-height: 76px;
+      padding: 20px 32px;
+      border-bottom: 1px solid var(--border);
       text-decoration: none;
     }
 
-    .button:hover { border-color: var(--accent); }
-
-    .primary {
-      background: var(--accent-bright);
-      border-color: var(--accent-bright);
-      color: #003640;
+    .project-row:hover {
+      background: var(--surface);
     }
 
-    .primary:hover {
-      background: var(--accent);
-      border-color: var(--accent);
+    .project-row:focus-visible {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      outline-offset: -2px;
     }
 
-    .links {
+    .project-name {
+      display: block;
+      color: var(--headline);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .project-row:hover .project-name,
+    .project-row:focus-visible .project-name {
+      color: var(--accent-bright);
+    }
+
+    .project-tagline {
+      display: block;
+      margin-top: 4px;
+      color: var(--body);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .arrow {
+      color: var(--accent);
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .card-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
+      gap: 4px 20px;
+      padding: 8px 32px;
     }
 
-    .icon-link {
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      border-radius: 4px;
+    .card-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 4px 0;
+      border-radius: 2px;
+      color: var(--accent-bright);
+      font-size: 13px;
+      font-weight: 600;
       text-decoration: none;
     }
 
-    .icon-link:hover {
-      background: var(--surface-2);
-      color: var(--accent-bright);
+    .card-links a:hover,
+    .card-links a:focus-visible {
+      color: var(--headline);
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     .footer .bar-inner {
@@ -406,14 +385,13 @@
       .brand { font-size: 16px; }
       .nav a { min-height: 44px; }
       .main { justify-content: flex-start; padding: 32px 16px 38px; }
-      .terminal-body { padding: 24px 16px 32px; }
+      .profile { padding: 24px 20px 20px; }
+      .avatar { width: 56px; height: 56px; }
       h1 { font-size: 24px; }
-      .intro { font-size: 14px; }
-      .badges {
-        grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
-        gap: 8px;
-      }
-      .links { gap: 8px; }
+      .role { font-size: 15px; }
+      .intro { margin-top: 16px; font-size: 14px; }
+      .project-row { padding: 16px 20px; }
+      .card-links { padding: 8px 20px; gap: 4px 16px; }
     }
   </style>
 </head>
@@ -442,51 +420,46 @@
           <span class="dot"></span>
           <span class="term-name">home.sh</span>
         </div>
-        <div class="terminal-body">
-          <div class="avatar">
-            <img src="/assets/img/luiz-paes-avatar-v1.webp" width="96" height="96" fetchpriority="high" alt="">
+
+        <div class="profile">
+          <div class="identity">
+            <div class="avatar">
+              <img src="/assets/img/luiz-paes-avatar-v1.webp" width="64" height="64" fetchpriority="high" alt="">
+            </div>
+            <div>
+              <h1 id="profile-title">Luiz Paes</h1>
+              <p class="role">Software Developer</p>
+            </div>
           </div>
-          <div>
-            <h1 id="profile-title">Luiz Paes</h1>
-            <p class="role">Software Developer</p>
-            <ul class="specialties">
-              <li>Backend</li>
-              <li>Microservices</li>
-              <li>DevOps</li>
-              <li>AI-Agent Integration</li>
-            </ul>
-          </div>
-          <div class="rule" aria-hidden="true"></div>
-          <p class="intro">I build backend services and microservices, and handle the DevOps work that keeps them running. I also maintain open-source projects such as <a href="/projects#klyric">KLyric</a>, synchronized lyrics for the Linux desktop bar, and <a href="/projects#homestock">HomeStock</a>, a self-hosted household inventory.</p>
-          <ul class="badges" aria-label="Skills">
-            <li class="badge">TypeScript</li>
-            <li class="badge">Node.js</li>
-            <li class="badge">NestJS</li>
-            <li class="badge">Next.js</li>
-            <li class="badge">Oracle SQL</li>
-            <li class="badge">SQLite</li>
-            <li class="badge">Docker</li>
-            <li class="badge">Linux</li>
-          </ul>
-          <a class="button primary" href="/projects">See my projects</a>
-          <nav class="links" aria-label="Social links">
-            <a class="icon-link" href="https://github.com/Lfmpaes" target="_blank" rel="me noopener noreferrer" aria-label="GitHub (opens in a new tab)">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.21 23.9c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.61-5.49 5.91.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg>
-            </a>
-            <a class="icon-link" href="https://linkedin.com/in/Lfmpaes" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V8.98h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.3ZM5.33 7.41a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.04H3.55V8.98h3.56v11.47ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z"/></svg>
-            </a>
-            <a class="icon-link" href="https://x.com/Lfmpaes" target="_blank" rel="me noopener noreferrer" aria-label="X (opens in a new tab)">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            <a class="icon-link" href="https://instagram.com/Lfmpaes" target="_blank" rel="me noopener noreferrer" aria-label="Instagram (opens in a new tab)">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-            </a>
-            <a class="icon-link" href="mailto:hello@luizpaes.dev" aria-label="Email">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>
-            </a>
-          </nav>
+          <p class="intro">I build software and open-source tools, with AI agents as part of my workflow.</p>
         </div>
+
+        <ul class="projects-list" aria-label="Featured projects">
+          <li>
+            <a class="project-row" href="/projects#klyric">
+              <span>
+                <span class="project-name">KLyric</span>
+                <span class="project-tagline">Synchronized lyrics in your desktop bar</span>
+              </span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
+          <li>
+            <a class="project-row" href="/projects#homestock">
+              <span>
+                <span class="project-name">HomeStock</span>
+                <span class="project-tagline">Self-hosted household inventory</span>
+              </span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
+        </ul>
+
+        <nav class="card-links" aria-label="Social links">
+          <a href="https://github.com/Lfmpaes" target="_blank" rel="me noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href="https://linkedin.com/in/Lfmpaes" target="_blank" rel="me noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href="mailto:hello@luizpaes.dev">Email</a>
+        </nav>
       </section>
     </main>
 
