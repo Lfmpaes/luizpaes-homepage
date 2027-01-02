@@ -1119,7 +1119,7 @@ ${page.main}
 
     <footer class="footer">
       <div class="bar-inner">
-        <span class="copyright">© 2026 Luiz Paes</span>
+        <span class="copyright">© 2027 Luiz Paes</span>
       </div>
     </footer>
   </div>
