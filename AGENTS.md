@@ -10,8 +10,8 @@ Personal static site for **Luiz Paes** (`https://www.luizpaes.dev`).
 
 ## Structure
 - `index.html`, `projects.html`, `contact.html`, their `pt/` mirrors, and `404.html` — all share the same base CSS tokens, `@font-face` (Geist), skip link, header/nav/footer, and `a:focus-visible` (`2px solid #4cd7f6`, `3px` offset). Keep the base block identical across all seven pages and `BASE_CSS` in `studio/site-builder.ts`.
-- `content/posts/<slug>.md` — blog source: Markdown with front matter (`title`, `slug`, `date`, `updated`, `description`, `tags`, `status: draft|published`, `lang`).
-- `blog/` and `pt/blog/` (`index.html`, `<slug>.html`, `feed.xml`), `sitemap.xml` — **generated, never edit by hand**. Run `bun run studio/site-builder.ts` and commit the output. Drafts are never generated. Both blogs list every published post (with a language badge when it differs from the page); interface text comes from `UI` in `site-builder.ts`, and a post's canonical URL follows its `lang`.
+- `content/posts/<slug>.md` — bilingual blog source: Markdown with front matter (`slug`, `date`, `updated`, `tags`, `status: draft|published`, `title_en`, `description_en`, `title_pt`, `description_pt`) and `<!-- lang:en -->` / `<!-- lang:pt-BR -->` body sections. Both languages are required to publish.
+- `blog/` and `pt/blog/` (`index.html`, `<slug>.html`, `feed.xml`), `sitemap.xml` — **generated, never edit by hand**. Run `bun run studio/site-builder.ts` and commit the output. Drafts are never generated. Each language route renders its matching translation (`en` on `/blog/<slug>`, `pt-BR` on `/pt/blog/<slug>`) with its own canonical URL and `hreflang` pair.
 - `studio/` — local-only tooling (zero-dependency Bun + TypeScript): `markdown.ts` (Markdown → HTML, raw HTML escaped), `site-builder.ts` (generator), and the private post editor. `studio/` and `content/` are not deployed (`.vercelignore`).
 - Post images live in `/assets/...`; the CSP (`img-src 'self'`) blocks images from other hosts.
 - `assets/fonts/geist-latin-v1.woff2` — single self-hosted variable font (`100 900`, `font-display: swap`, preloaded).

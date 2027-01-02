@@ -1,47 +1,50 @@
 ---
-title: "Hello, world"
 slug: hello-world
 date: 2027-01-01
-description: "A starter draft that shows what posts on this blog can contain. Edit or replace it before publishing."
 tags: ["meta", "markdown"]
 status: draft
-lang: en
+title_en: "Hello, world"
+description_en: "A starter bilingual draft that shows what posts on this blog can contain. Edit or replace it before publishing."
+title_pt: "Olá, mundo"
+description_pt: "Um rascunho bilíngue inicial que mostra o que os posts deste blog podem conter. Edite ou substitua antes de publicar."
 ---
 
+<!-- lang:en -->
 This is a starter draft. It stays out of the public site until `status` changes from `draft` to `published`, so use it to try out the studio.
 
 ## Writing
 
-Posts are plain Markdown files in `content/posts/`. You can write **bold**, *italic*, ~~struck~~ text, and links to [projects](/projects) or [other sites](https://github.com/Lfmpaes).
+Every post carries both English and Portuguese versions in one file under `content/posts/`. You can write **bold**, *italic*, ~~struck~~ text, and links to [projects](/projects) or [other sites](https://github.com/Lfmpaes).
 
-- One file per post
+- One bilingual file per post
 - No JavaScript in the published page
-- Drafts are only visible in the studio
+- Drafts stay private in the studio
 
 > Small, sharp software starts with a small, sharp note about why it should exist.
 
 ## Code
-
-Fenced blocks can name a language:
 
 ```sh
 # Rebuild the blog from content/posts
 bun run studio/site-builder.ts
 ```
 
-## Front matter
+<!-- lang:pt-BR -->
+Este é um rascunho inicial. Ele fica fora do site público até o `status` mudar de `draft` para `published`, então use-o para testar o editor.
 
-| Field | Example | Required to publish |
-| --- | --- | --- |
-| `title` | `"Hello, world"` | Yes |
-| `date` | `2027-01-01` | Yes |
-| `updated` | `2027-01-15` | No |
-| `tags` | `["linux", "tools"]` | No |
+## Escrevendo
 
----
+Cada post guarda as versões em inglês e português em um único arquivo dentro de `content/posts/`. Você pode usar **negrito**, *itálico*, ~~tachado~~ e links para [projetos](/pt/projects) ou [outros sites](https://github.com/Lfmpaes).
 
-### Before publishing
+- Um arquivo bilíngue por post
+- Zero JavaScript na página publicada
+- Rascunhos ficam privados no editor
 
-1. Replace this text.
-2. Check the preview on a phone.
-3. Set `status: published` and rebuild.
+> Software pequeno e afiado começa com uma nota curta sobre por que ele deveria existir.
+
+## Código
+
+```sh
+# Regerar o blog a partir de content/posts
+bun run studio/site-builder.ts
+```

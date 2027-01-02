@@ -150,7 +150,7 @@
       background: var(--ok);
     }
 
-    /* Segmented mode buttons */
+    /* Segmented mode buttons & language switcher */
     .segmented {
       display: inline-flex;
       border: 1px solid var(--border);
@@ -178,6 +178,59 @@
     .segmented button[aria-pressed="true"] {
       background: var(--surface);
       color: var(--accent-bright);
+    }
+
+    .lang-tabs {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--bg);
+      overflow: hidden;
+      flex: none;
+    }
+
+    .lang-tabs button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 0;
+      background: transparent;
+      color: var(--body);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .lang-tabs button + button {
+      border-left: 1px solid var(--border);
+    }
+
+    .lang-tabs button[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--accent-bright);
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .lang-tabs button:hover:not([aria-selected="true"]) {
+      background: var(--surface-2);
+      color: var(--headline);
+    }
+
+    .lang-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warn);
+      flex: none;
+    }
+
+    .lang-dot.ready {
+      background: var(--ok);
     }
 
     .btn {
@@ -352,7 +405,7 @@
     .post-item-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-size: 11px;
       color: var(--muted);
     }
@@ -377,6 +430,25 @@
       border-color: rgba(251, 191, 36, 0.45);
       color: var(--warn);
       background: rgba(251, 191, 36, 0.08);
+    }
+
+    .lang-pill {
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--border);
+    }
+
+    .lang-pill.complete {
+      border-color: rgba(52, 211, 153, 0.4);
+      color: var(--ok);
+    }
+
+    .lang-pill.incomplete {
+      border-color: rgba(251, 191, 36, 0.4);
+      color: var(--warn);
     }
 
     .sidebar-empty {
@@ -426,7 +498,7 @@
 
     .meta-top-row {
       display: grid;
-      grid-template-columns: 1fr auto auto;
+      grid-template-columns: auto 1fr auto auto;
       gap: 8px;
       align-items: center;
     }
@@ -448,7 +520,7 @@
 
     .meta-grid {
       display: grid;
-      grid-template-columns: 1.4fr 0.9fr 0.9fr 0.7fr 1.2fr;
+      grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
       gap: 8px;
     }
 
@@ -478,6 +550,30 @@
 
     .meta-desc-row.collapsed {
       display: none;
+    }
+
+    .bilingual-alert {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 4px;
+      background: rgba(251, 191, 36, 0.08);
+      color: var(--warn);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .bilingual-alert.visible {
+      display: flex;
+    }
+
+    .bilingual-alert.error {
+      border-color: rgba(248, 113, 113, 0.6);
+      background: rgba(248, 113, 113, 0.09);
+      color: var(--danger);
     }
 
     /* Toolbar */
@@ -752,7 +848,7 @@
       z-index: 200;
       display: grid;
       gap: 8px;
-      max-width: min(360px, calc(100vw - 32px));
+      max-width: min(380px, calc(100vw - 32px));
     }
 
     .toast {
@@ -776,6 +872,9 @@
     }
 
     @media (max-width: 960px) {
+      .meta-top-row {
+        grid-template-columns: auto 1fr;
+      }
       .meta-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -856,7 +955,7 @@
         </div>
         <ul id="post-list" class="post-list"></ul>
         <div class="sidebar-footer">
-          <a href="/site/blog" target="_blank" rel="noopener">Preview /blog ↗</a>
+          <a href="/site/blog" target="_blank" rel="noopener">/blog ↗</a>
           <a href="/site/pt/blog" target="_blank" rel="noopener">/pt/blog ↗</a>
           <button id="btn-rebuild" class="tb-btn" type="button" title="Rebuild static site files">Rebuild</button>
         </div>
@@ -865,7 +964,15 @@
       <main class="editor-shell">
         <section class="meta-panel" aria-label="Post metadata">
           <div class="meta-top-row">
-            <input id="field-title" class="title-input" type="text" placeholder="Post title...">
+            <div class="lang-tabs" role="tablist" aria-label="Idioma do post (Alt+L para alternar)">
+              <button type="button" role="tab" data-lang="en" aria-selected="true" title="Versão em inglês (Alt+1)">
+                <span id="dot-en" class="lang-dot"></span>EN
+              </button>
+              <button type="button" role="tab" data-lang="pt-BR" aria-selected="false" title="Versão em português (Alt+2)">
+                <span id="dot-pt" class="lang-dot"></span>PT
+              </button>
+            </div>
+            <input id="field-title" class="title-input" type="text" placeholder="Post title (English)...">
             <select id="field-status" class="field-select" aria-label="Post status" style="width:auto">
               <option value="draft">Draft</option>
               <option value="published">Published</option>
@@ -873,9 +980,14 @@
             <button id="btn-toggle-meta" class="btn" type="button" aria-expanded="true">Meta ▾</button>
           </div>
 
+          <div id="bilingual-alert" class="bilingual-alert" role="status">
+            <span id="bilingual-alert-text"></span>
+            <button id="btn-jump-missing" class="btn" type="button"></button>
+          </div>
+
           <div id="meta-grid" class="meta-grid">
             <div class="field">
-              <label for="field-slug">Slug (/blog/...)</label>
+              <label for="field-slug">Slug (/blog/... &amp; /pt/blog/...)</label>
               <input id="field-slug" class="field-input" type="text" placeholder="my-post-slug">
             </div>
             <div class="field">
@@ -887,13 +999,6 @@
               <input id="field-updated" class="field-input" type="date">
             </div>
             <div class="field">
-              <label for="field-lang">Lang</label>
-              <select id="field-lang" class="field-select">
-                <option value="en">en</option>
-                <option value="pt-BR">pt-BR</option>
-              </select>
-            </div>
-            <div class="field">
               <label for="field-tags">Tags (comma)</label>
               <input id="field-tags" class="field-input" type="text" placeholder="linux, devops, tools">
             </div>
@@ -901,8 +1006,8 @@
 
           <div id="meta-desc-row" class="meta-desc-row">
             <div class="field">
-              <label for="field-description">Description (SEO &amp; listing excerpt)</label>
-              <input id="field-description" class="field-input" type="text" placeholder="One concise sentence summarizing the post.">
+              <label id="label-description" for="field-description">Description — EN (SEO &amp; listing excerpt)</label>
+              <input id="field-description" class="field-input" type="text" placeholder="One concise sentence summarizing the post in English.">
             </div>
             <button id="btn-delete" class="btn danger" type="button">Delete</button>
           </div>
@@ -924,12 +1029,12 @@
             <button class="tb-btn" type="button" id="btn-upload-img" title="Upload image (or paste / drag-and-drop)">Image</button>
             <input id="file-upload" type="file" accept="image/webp,image/png,image/jpeg,image/gif,image/avif" hidden>
           </div>
-          <span id="editor-stats" class="editor-stats">0 words · 1 min read</span>
+          <span id="editor-stats" class="editor-stats">EN · 0 words · ~1 min read</span>
         </div>
 
         <div id="panes" class="panes" data-mode="split">
           <div id="write-pane" class="write-pane">
-            <textarea id="field-body" class="md-editor" spellcheck="true" placeholder="Write in Markdown... (drag-and-drop or paste images to upload into /assets/img/blog/)"></textarea>
+            <textarea id="field-body" class="md-editor" spellcheck="true" placeholder="Write the English version in Markdown..."></textarea>
             <div class="drop-overlay">Drop image to upload to /assets/img/blog/</div>
           </div>
 
@@ -959,8 +1064,12 @@
       <div id="publish-draft-notice" style="display:none">
         <label class="checkbox-row">
           <input id="chk-publish-current" type="checkbox" checked>
-          <span>Set current post status to <strong>Published</strong> before building</span>
+          <span>Publicar o post atual (muda status para <strong>Published</strong> nos dois idiomas)</span>
         </label>
+      </div>
+
+      <div id="modal-bilingual-error" class="bilingual-alert error" role="alert">
+        <span id="modal-bilingual-error-text"></span>
       </div>
 
       <div class="field">
@@ -975,7 +1084,7 @@
 
       <label class="checkbox-row">
         <input id="chk-include-site" type="checkbox">
-        <span>Also include core site files (index, projects, contact, 404, vercel.json, studio)</span>
+        <span>Also include core site files (index, projects, contact, 404, pt/, vercel.json, studio)</span>
       </label>
 
       <label class="checkbox-row">
@@ -1000,6 +1109,11 @@
       search: "",
       currentSlug: null, // persisted slug on disk (null if unsaved new post)
       slugManuallyEdited: false,
+      activeLang: "en",
+      drafts: {
+        en: { title: "", description: "", body: "", selectionStart: 0, selectionEnd: 0, scrollTop: 0 },
+        "pt-BR": { title: "", description: "", body: "", selectionStart: 0, selectionEnd: 0, scrollTop: 0 },
+      },
       dirty: false,
       viewMode: "split",
       previewTimer: null,
@@ -1024,13 +1138,18 @@
       btnMobilePreview: $("btn-mobile-preview"),
       metaGrid: $("meta-grid"),
       metaDescRow: $("meta-desc-row"),
+      dotEn: $("dot-en"),
+      dotPt: $("dot-pt"),
+      bilingualAlert: $("bilingual-alert"),
+      bilingualAlertText: $("bilingual-alert-text"),
+      btnJumpMissing: $("btn-jump-missing"),
       title: $("field-title"),
       slug: $("field-slug"),
       status: $("field-status"),
       date: $("field-date"),
       updated: $("field-updated"),
-      lang: $("field-lang"),
       tags: $("field-tags"),
+      labelDescription: $("label-description"),
       description: $("field-description"),
       body: $("field-body"),
       stats: $("editor-stats"),
@@ -1045,6 +1164,8 @@
       publishDialog: $("publish-dialog"),
       publishDraftNotice: $("publish-draft-notice"),
       chkPublishCurrent: $("chk-publish-current"),
+      modalBilingualError: $("modal-bilingual-error"),
+      modalBilingualErrorText: $("modal-bilingual-error-text"),
       commitMessage: $("commit-message"),
       gitBranch: $("git-branch"),
       gitFiles: $("git-files"),
@@ -1062,7 +1183,7 @@
       div.className = `toast ${kind}`;
       div.textContent = message;
       els.toasts.appendChild(div);
-      setTimeout(() => div.remove(), 4200);
+      setTimeout(() => div.remove(), 4500);
     }
 
     function slugify(str) {
@@ -1106,26 +1227,131 @@
       els.saveState.className = `badge ${dirty ? "dirty" : "saved"}`;
     }
 
+    function saveActiveLangBuffer() {
+      const buf = state.drafts[state.activeLang];
+      buf.title = els.title.value;
+      buf.description = els.description.value;
+      buf.body = els.body.value;
+      buf.selectionStart = els.body.selectionStart || 0;
+      buf.selectionEnd = els.body.selectionEnd || 0;
+      buf.scrollTop = els.body.scrollTop || 0;
+    }
+
+    function loadActiveLangBuffer() {
+      const lang = state.activeLang;
+      const buf = state.drafts[lang];
+      const isPt = lang === "pt-BR";
+
+      els.title.value = buf.title;
+      els.title.placeholder = isPt ? "Título do post (Português)..." : "Post title (English)...";
+      els.description.value = buf.description;
+      els.description.placeholder = isPt
+        ? "Uma frase curta resumindo o post em português."
+        : "One concise sentence summarizing the post in English.";
+      els.labelDescription.textContent = isPt
+        ? "Descrição — PT (SEO e resumo na lista)"
+        : "Description — EN (SEO & listing excerpt)";
+      els.body.value = buf.body;
+      els.body.placeholder = isPt
+        ? "Escreva a versão em português em Markdown... (arraste ou cole imagens para enviar)"
+        : "Write the English version in Markdown... (drag-and-drop or paste images to upload)";
+
+      requestAnimationFrame(() => {
+        els.body.setSelectionRange(buf.selectionStart, buf.selectionEnd);
+        els.body.scrollTop = buf.scrollTop;
+      });
+
+      document.querySelectorAll(".lang-tabs button").forEach((btn) => {
+        btn.setAttribute("aria-selected", String(btn.dataset.lang === lang));
+      });
+
+      updateStats();
+      updateBilingualIndicators();
+    }
+
+    function switchLang(nextLang) {
+      if (nextLang === state.activeLang) return;
+      saveActiveLangBuffer();
+      state.activeLang = nextLang;
+      loadActiveLangBuffer();
+      renderPostList();
+      refreshPreview();
+    }
+
+    function getMissingFields() {
+      saveActiveLangBuffer();
+      const en = state.drafts.en;
+      const pt = state.drafts["pt-BR"];
+      const missing = [];
+      if (!en.title.trim()) missing.push({ lang: "en", label: "título EN" });
+      if (!en.body.trim()) missing.push({ lang: "en", label: "conteúdo EN" });
+      if (!pt.title.trim()) missing.push({ lang: "pt-BR", label: "título PT" });
+      if (!pt.body.trim()) missing.push({ lang: "pt-BR", label: "conteúdo PT" });
+      return missing;
+    }
+
+    function isLangComplete(obj) {
+      return Boolean(obj?.title?.trim() && obj?.body?.trim());
+    }
+
+    function updateBilingualIndicators() {
+      saveActiveLangBuffer();
+      const enReady = isLangComplete(state.drafts.en);
+      const ptReady = isLangComplete(state.drafts["pt-BR"]);
+      els.dotEn.classList.toggle("ready", enReady);
+      els.dotPt.classList.toggle("ready", ptReady);
+
+      const missing = getMissingFields();
+      const wantsPublish = els.status.value === "published";
+
+      if (missing.length > 0 && wantsPublish) {
+        const firstMissingLang = missing[0].lang;
+        els.bilingualAlert.className = "bilingual-alert visible error";
+        els.bilingualAlertText.textContent = `Para publicar, preencha EN e PT (faltando: ${missing.map((m) => m.label).join(", ")}).`;
+        els.btnJumpMissing.textContent = firstMissingLang === "en" ? "Ir para EN" : "Ir para PT";
+        els.btnJumpMissing.dataset.targetLang = firstMissingLang;
+        els.btnJumpMissing.style.display = firstMissingLang !== state.activeLang ? "inline-flex" : "none";
+      } else if (missing.length > 0 && (state.drafts.en.title || state.drafts.en.body || state.drafts["pt-BR"].title || state.drafts["pt-BR"].body)) {
+        const firstMissingLang = missing[0].lang;
+        els.bilingualAlert.className = "bilingual-alert visible";
+        els.bilingualAlertText.textContent = `Rascunho incompleto para publicação (faltando: ${missing.map((m) => m.label).join(", ")}).`;
+        els.btnJumpMissing.textContent = firstMissingLang === "en" ? "Completar EN" : "Completar PT";
+        els.btnJumpMissing.dataset.targetLang = firstMissingLang;
+        els.btnJumpMissing.style.display = firstMissingLang !== state.activeLang ? "inline-flex" : "none";
+      } else {
+        els.bilingualAlert.className = "bilingual-alert";
+      }
+    }
+
     function updateStats() {
       const words = (els.body.value.trim().match(/\S+/g) || []).length;
       const mins = Math.max(1, Math.round(words / 200));
-      els.stats.textContent = `${words} words · ~${mins} min read`;
+      const tag = state.activeLang === "pt-BR" ? "PT" : "EN";
+      els.stats.textContent = `${tag} · ${words} words · ~${mins} min read`;
     }
 
     function currentFormPayload() {
+      saveActiveLangBuffer();
+      const fallbackTitle = state.drafts.en.title.trim() || state.drafts["pt-BR"].title.trim();
       return {
-        title: els.title.value.trim(),
-        slug: slugify(els.slug.value.trim() || els.title.value.trim()),
+        slug: slugify(els.slug.value.trim() || fallbackTitle),
         status: els.status.value,
         date: els.date.value || todayISO(),
         updated: els.updated.value || "",
-        lang: els.lang.value || "en",
         tags: els.tags.value
           .split(",")
           .map((t) => t.trim())
           .filter(Boolean),
-        description: els.description.value.trim(),
-        body: els.body.value,
+        en: {
+          title: state.drafts.en.title.trim(),
+          description: state.drafts.en.description.trim(),
+          body: state.drafts.en.body,
+        },
+        "pt-BR": {
+          title: state.drafts["pt-BR"].title.trim(),
+          description: state.drafts["pt-BR"].description.trim(),
+          body: state.drafts["pt-BR"].body,
+        },
       };
     }
 
@@ -1140,10 +1366,11 @@
         const html = await api("/api/preview", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ ...payload, locale: state.activeLang }),
         });
         els.previewFrame.srcdoc = html;
-        els.previewLabel.textContent = `/blog/${payload.slug || "preview"} (${payload.status})`;
+        const prefix = state.activeLang === "pt-BR" ? "/pt/blog/" : "/blog/";
+        els.previewLabel.textContent = `${prefix}${payload.slug || "preview"} (${payload.status})`;
       } catch (err) {
         console.error(err);
       }
@@ -1156,7 +1383,8 @@
         if (state.filter !== "all" && p.status !== state.filter) return false;
         if (!q) return true;
         return (
-          p.title.toLowerCase().includes(q) ||
+          (p.en?.title || "").toLowerCase().includes(q) ||
+          (p["pt-BR"]?.title || "").toLowerCase().includes(q) ||
           p.slug.toLowerCase().includes(q) ||
           (p.tags || []).some((t) => t.toLowerCase().includes(q))
         );
@@ -1177,9 +1405,11 @@
         btn.type = "button";
         btn.setAttribute("aria-current", String(post.slug === state.currentSlug));
 
+        const primaryTitle =
+          post[state.activeLang]?.title || post.en?.title || post["pt-BR"]?.title || post.slug;
         const title = document.createElement("span");
         title.className = "post-item-title";
-        title.textContent = post.title || post.slug;
+        title.textContent = primaryTitle;
 
         const meta = document.createElement("span");
         meta.className = "post-item-meta";
@@ -1188,16 +1418,19 @@
         pill.className = `status-pill ${post.status}`;
         pill.textContent = post.status === "published" ? "live" : "draft";
 
+        const enOk = isLangComplete(post.en);
+        const ptOk = isLangComplete(post["pt-BR"]);
+        const langPill = document.createElement("span");
+        langPill.className = `lang-pill ${enOk && ptOk ? "complete" : "incomplete"}`;
+        langPill.textContent = enOk && ptOk ? "EN·PT" : enOk ? "EN" : ptOk ? "PT" : "0/2";
+
         const date = document.createElement("span");
         date.textContent = post.date || "";
 
-        const rt = document.createElement("span");
-        rt.textContent = `${post.readingTime || 1}m`;
-
-        meta.append(pill, date, rt);
+        meta.append(pill, langPill, date);
         btn.append(title, meta);
         btn.addEventListener("click", () => {
-          if (state.dirty && !confirm("Discard unsaved changes?")) return;
+          if (state.dirty && !confirm("Descartar alterações não salvas?")) return;
           loadPostIntoForm(post);
           els.sidebar.classList.remove("open");
         });
@@ -1210,42 +1443,58 @@
     function loadPostIntoForm(post) {
       state.currentSlug = post.slug;
       state.slugManuallyEdited = true;
-      els.title.value = post.title || "";
+      state.drafts.en = {
+        title: post.en?.title || "",
+        description: post.en?.description || "",
+        body: post.en?.body || "",
+        selectionStart: 0,
+        selectionEnd: 0,
+        scrollTop: 0,
+      };
+      state.drafts["pt-BR"] = {
+        title: post["pt-BR"]?.title || "",
+        description: post["pt-BR"]?.description || "",
+        body: post["pt-BR"]?.body || "",
+        selectionStart: 0,
+        selectionEnd: 0,
+        scrollTop: 0,
+      };
       els.slug.value = post.slug || "";
       els.status.value = post.status === "published" ? "published" : "draft";
       els.date.value = post.date || todayISO();
       els.updated.value = post.updated || "";
-      els.lang.value = post.lang || "en";
       els.tags.value = (post.tags || []).join(", ");
-      els.description.value = post.description || "";
-      els.body.value = post.body || "";
       els.btnDelete.disabled = false;
+      loadActiveLangBuffer();
       setDirty(false);
-      updateStats();
       renderPostList();
       refreshPreview();
     }
 
     function startNewPost() {
-      if (state.dirty && !confirm("Discard unsaved changes?")) return;
+      if (state.dirty && !confirm("Descartar alterações não salvas?")) return;
       state.currentSlug = null;
       state.slugManuallyEdited = false;
-      els.title.value = "";
+      state.drafts.en = { title: "", description: "", body: "", selectionStart: 0, selectionEnd: 0, scrollTop: 0 };
+      state.drafts["pt-BR"] = { title: "", description: "", body: "", selectionStart: 0, selectionEnd: 0, scrollTop: 0 };
       els.slug.value = "";
       els.status.value = "draft";
       els.date.value = todayISO();
       els.updated.value = "";
-      els.lang.value = "en";
       els.tags.value = "";
-      els.description.value = "";
-      els.body.value = "";
       els.btnDelete.disabled = true;
+      loadActiveLangBuffer();
       setDirty(false);
-      updateStats();
       renderPostList();
       refreshPreview();
       els.title.focus();
       els.sidebar.classList.remove("open");
+    }
+
+    function escapeText(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      })[c]);
     }
 
     async function loadPosts(selectSlug = null) {
@@ -1271,27 +1520,31 @@
       }
     }
 
-    function escapeText(str) {
-      return String(str).replace(/[&<>"']/g, (c) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-      })[c]);
-    }
-
     async function savePost(overrideStatus = null) {
       const payload = currentFormPayload();
       if (overrideStatus) {
         payload.status = overrideStatus;
         els.status.value = overrideStatus;
       }
-      if (!payload.title) {
-        toast("Add a post title before saving.", "error");
+
+      if (!payload.en.title && !payload["pt-BR"].title) {
+        toast("Adicione um título (em EN ou PT) antes de salvar.", "error");
         els.title.focus();
         return null;
       }
       if (!payload.slug) {
-        toast("Provide a valid URL slug.", "error");
+        toast("Defina um slug válido.", "error");
         els.slug.focus();
         return null;
+      }
+
+      if (payload.status === "published") {
+        const missing = getMissingFields();
+        if (missing.length > 0) {
+          updateBilingualIndicators();
+          toast(`Não é possível publicar sem EN e PT (faltando: ${missing.map((m) => m.label).join(", ")}).`, "error");
+          return null;
+        }
       }
 
       els.saveState.textContent = "Saving...";
@@ -1312,21 +1565,22 @@
         state.slugManuallyEdited = true;
         els.btnDelete.disabled = false;
 
-        // Refresh post list without losing focus
         const { posts } = await api("/api/posts");
         state.posts = posts;
         setDirty(false);
+        updateBilingualIndicators();
         renderPostList();
         refreshPreview();
 
         const changesCount = res.git?.changes?.length || 0;
         els.btnPublish.textContent = changesCount > 0 ? `Publish & Push (${changesCount})` : "Publish & Push";
 
-        toast(`Saved "${res.post.title}" (${res.build.publishedCount} live).`, "ok");
+        const label = res.post[state.activeLang]?.title || res.post.en.title || res.post["pt-BR"].title;
+        toast(`Salvo "${label}" (${res.build.publishedCount} publicado${res.build.publishedCount === 1 ? "" : "s"}).`, "ok");
         return res;
       } catch (err) {
         setDirty(true);
-        toast(err.message || "Failed to save post", "error");
+        toast(err.message || "Falha ao salvar post", "error");
         return null;
       } finally {
         els.btnSave.disabled = false;
@@ -1335,16 +1589,17 @@
 
     async function deleteCurrentPost() {
       if (!state.currentSlug) return;
-      if (!confirm(`Delete "${els.title.value || state.currentSlug}" permanently?`)) return;
+      const label = state.drafts[state.activeLang].title || state.currentSlug;
+      if (!confirm(`Apagar "${label}" permanentemente (EN e PT)?`)) return;
 
       try {
         await api(`/api/posts/${encodeURIComponent(state.currentSlug)}`, { method: "DELETE" });
-        toast(`Deleted "${state.currentSlug}".`, "ok");
+        toast(`Post "${state.currentSlug}" apagado.`, "ok");
         state.currentSlug = null;
         setDirty(false);
         await loadPosts();
       } catch (err) {
-        toast(err.message || "Failed to delete post", "error");
+        toast(err.message || "Falha ao apagar post", "error");
       }
     }
 
@@ -1404,12 +1659,13 @@
     }
 
     async function uploadImageFile(file) {
-      const slug = slugify(els.slug.value || els.title.value) || "post";
+      const payload = currentFormPayload();
+      const slug = payload.slug || "post";
       const form = new FormData();
       form.append("file", file);
       form.append("slug", slug);
 
-      toast(`Uploading ${file.name || "image"}...`);
+      toast(`Enviando ${file.name || "imagem"}...`);
       try {
         const res = await api("/api/images", { method: "POST", body: form });
         const ta = els.body;
@@ -1418,24 +1674,46 @@
         ta.setRangeText(snippet, pos, ta.selectionEnd ?? pos, "end");
         ta.focus();
         onFieldMutated();
-        toast(`Uploaded ${res.filename}`, "ok");
+        toast(`Imagem salva: ${res.filename}`, "ok");
       } catch (err) {
-        toast(err.message || "Image upload failed", "error");
+        toast(err.message || "Falha no upload da imagem", "error");
+      }
+    }
+
+    function syncPublishModalValidation() {
+      const willPublishCurrent =
+        els.status.value === "published" ||
+        (els.publishDraftNotice.style.display !== "none" && els.chkPublishCurrent.checked);
+
+      const missing = getMissingFields();
+      if (willPublishCurrent && missing.length > 0) {
+        els.modalBilingualError.className = "bilingual-alert visible error";
+        els.modalBilingualErrorText.textContent = `Bloqueado: um post só pode ser publicado com título e conteúdo em inglês e português (faltando: ${missing.map((m) => m.label).join(", ")}).`;
+        els.btnConfirmPublish.disabled = true;
+      } else {
+        els.modalBilingualError.className = "bilingual-alert error";
+        els.btnConfirmPublish.disabled = false;
       }
     }
 
     async function openPublishModal() {
-      // Save unsaved edits first (keeping current status)
-      if (state.dirty && els.title.value.trim()) {
-        const saved = await savePost();
-        if (!saved) return;
+      const payload = currentFormPayload();
+      const hasAnyTitle = Boolean(payload.en.title || payload["pt-BR"].title);
+
+      // If unsaved edits exist and can be saved (draft, or complete published), save first
+      if (state.dirty && hasAnyTitle) {
+        const canSaveNow = payload.status === "draft" || getMissingFields().length === 0;
+        if (canSaveNow) {
+          const saved = await savePost();
+          if (!saved) return;
+        }
       }
 
-      const isDraft = els.status.value === "draft" && Boolean(els.title.value.trim());
+      const isDraft = els.status.value === "draft" && hasAnyTitle;
       els.publishDraftNotice.style.display = isDraft ? "block" : "none";
       els.chkPublishCurrent.checked = isDraft;
 
-      const slug = slugify(els.slug.value || els.title.value);
+      const slug = payload.slug;
       els.commitMessage.value = slug
         ? `blog: ${isDraft ? "publish" : "update"} ${slug}`
         : "blog: update posts";
@@ -1472,19 +1750,29 @@
         toast(err.message || "Could not read git status", "error");
       }
 
+      syncPublishModalValidation();
       els.publishDialog.showModal();
     }
 
     async function confirmPublish() {
+      const willPublishCurrent =
+        els.status.value === "published" ||
+        (els.publishDraftNotice.style.display !== "none" && els.chkPublishCurrent.checked);
+
+      if (willPublishCurrent && getMissingFields().length > 0) {
+        syncPublishModalValidation();
+        return;
+      }
+
       els.btnConfirmPublish.disabled = true;
       els.deployLog.classList.add("visible");
-      els.deployLog.textContent = "Building static blog...";
+      els.deployLog.textContent = "Building static blog (EN & PT)...";
 
       try {
         if (els.publishDraftNotice.style.display !== "none" && els.chkPublishCurrent.checked) {
           const saved = await savePost("published");
           if (!saved) {
-            els.btnConfirmPublish.disabled = false;
+            syncPublishModalValidation();
             return;
           }
         }
@@ -1501,7 +1789,7 @@
         });
 
         const lines = [
-          `Build: ${res.build.publishedCount} published, ${res.build.draftCount} drafts`,
+          `Build: ${res.build.publishedCount} published (EN + PT), ${res.build.draftCount} drafts`,
           res.committed
             ? `Commit: ${res.commitHash} (${res.stagedFiles.length} file${res.stagedFiles.length === 1 ? "" : "s"})`
             : "Commit: nothing new to commit",
@@ -1512,12 +1800,12 @@
 
         const changesCount = res.git?.changes?.length || 0;
         els.btnPublish.textContent = changesCount > 0 ? `Publish & Push (${changesCount})` : "Publish & Push";
-        toast(res.pushed ? "Published & pushed to origin!" : "Changes committed locally.", "ok");
+        toast(res.pushed ? "Publicado e enviado para a Vercel!" : "Alterações commitadas localmente.", "ok");
       } catch (err) {
         els.deployLog.textContent = `Error: ${err.message}`;
-        toast(err.message || "Publish failed", "error");
+        toast(err.message || "Falha ao publicar", "error");
       } finally {
-        els.btnConfirmPublish.disabled = false;
+        syncPublishModalValidation();
       }
     }
 
@@ -1532,12 +1820,27 @@
     }
 
     function onFieldMutated() {
+      saveActiveLangBuffer();
       setDirty(true);
       updateStats();
+      updateBilingualIndicators();
       schedulePreview();
     }
 
     // Event bindings
+    document.querySelectorAll(".lang-tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => switchLang(btn.dataset.lang));
+    });
+
+    els.btnJumpMissing.addEventListener("click", () => {
+      const target = els.btnJumpMissing.dataset.targetLang;
+      if (target) {
+        switchLang(target);
+        if (!els.title.value.trim()) els.title.focus();
+        else els.body.focus();
+      }
+    });
+
     els.title.addEventListener("input", () => {
       if (!state.slugManuallyEdited) {
         els.slug.value = slugify(els.title.value);
@@ -1550,10 +1853,12 @@
       onFieldMutated();
     });
 
-    [els.status, els.date, els.updated, els.lang, els.tags, els.description, els.body].forEach((el) => {
+    [els.status, els.date, els.updated, els.tags, els.description, els.body].forEach((el) => {
       el.addEventListener("input", onFieldMutated);
       el.addEventListener("change", onFieldMutated);
     });
+
+    els.chkPublishCurrent.addEventListener("change", syncPublishModalValidation);
 
     // Tab indentation in textarea
     els.body.addEventListener("keydown", (e) => {
@@ -1642,9 +1947,9 @@
     els.btnRebuild.addEventListener("click", async () => {
       try {
         const res = await api("/api/build", { method: "POST" });
-        toast(`Rebuilt site (${res.build.publishedCount} live posts).`, "ok");
+        toast(`Site regerado (${res.build.publishedCount} posts publicados).`, "ok");
       } catch (err) {
-        toast(err.message || "Rebuild failed", "error");
+        toast(err.message || "Falha ao regerar site", "error");
       }
     });
 
@@ -1668,6 +1973,12 @@
 
     // Keyboard shortcuts
     window.addEventListener("keydown", (e) => {
+      if (e.altKey && !e.ctrlKey && !e.metaKey) {
+        const k = e.key.toLowerCase();
+        if (k === "1") { e.preventDefault(); switchLang("en"); return; }
+        if (k === "2") { e.preventDefault(); switchLang("pt-BR"); return; }
+        if (k === "l") { e.preventDefault(); switchLang(state.activeLang === "en" ? "pt-BR" : "en"); return; }
+      }
       if (!(e.metaKey || e.ctrlKey)) return;
       const k = e.key.toLowerCase();
       if (k === "s") {
@@ -1698,7 +2009,7 @@
     syncResponsiveControls();
 
     // Boot
-    loadPosts().catch((err) => toast(err.message || "Failed to load posts", "error"));
+    loadPosts().catch((err) => toast(err.message || "Falha ao carregar posts", "error"));
   </script>
 </body>
 </html>

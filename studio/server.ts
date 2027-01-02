@@ -6,12 +6,14 @@ import path from "node:path";
 import {
   buildSite,
   estimateReadingTime,
+  getMissingTranslationFields,
   loadAllPosts,
   renderPostPageHtml,
   serializePostMarkdown,
   slugify,
+  type Locale,
   type Post,
-  type PostMeta,
+  type PostInput,
 } from "./site-builder.ts";
 
 const ROOT_DIR = path.resolve(import.meta.dir, "..");
@@ -186,6 +188,21 @@ function validateDate(raw: string | undefined, fallback?: string): string {
   }
   if (fallback !== undefined) return fallback;
   return new Date().toISOString().slice(0, 10);
+}
+
+function extractLocalized(
+  raw: unknown,
+): { title: string; description: string; body: string } {
+  const obj = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  return {
+    title: String(obj.title ?? "").trim(),
+    description: String(obj.description ?? "").trim(),
+    body: String(obj.body ?? ""),
+  };
+}
+
+function normalizeLocale(raw: unknown): Locale {
+  return String(raw ?? "").toLowerCase().startsWith("pt") ? "pt-BR" : "en";
 }
 
 function normalizeTags(input: unknown): string[] {
@@ -452,8 +469,24 @@ async function handleApi(req: Request, url: URL): Promise<Response> {
     const payload = (await req.json().catch(() => null)) as Record<string, unknown> | null;
     if (!payload) return errorResponse("Invalid JSON payload", 400);
 
-    const title = String(payload.title ?? "").trim();
-    if (!title) return errorResponse("Title is required", 400);
+    const en = extractLocalized(payload.en);
+    const pt = extractLocalized(payload["pt-BR"] ?? payload.pt);
+    const status = payload.status === "published" ? "published" : "draft";
+
+    if (!en.title && !pt.title) {
+      return errorResponse("Adicione um título (em EN ou PT) antes de salvar.", 400);
+    }
+
+    if (status === "published") {
+      const missing = getMissingTranslationFields({ en, "pt-BR": pt });
+      if (missing.length > 0) {
+        return errorResponse(
+          `Não é possível publicar sem conteúdo nos dois idiomas. Faltando: ${missing.join(", ")}.`,
+          400,
+          { missing },
+        );
+      }
+    }
 
     const previousSlugRaw = typeof payload.previousSlug === "string" ? payload.previousSlug.trim() : "";
     const previousSlug = previousSlugRaw ? validateSlug(previousSlugRaw) : null;
@@ -464,19 +497,16 @@ async function handleApi(req: Request, url: URL): Promise<Response> {
       return errorResponse(`A post with slug "${targetSlug}" already exists.`, 409);
     }
 
-    const status = payload.status === "published" ? "published" : "draft";
-    const meta: PostMeta = {
-      title,
+    const postInput: PostInput = {
       slug: targetSlug,
       date: validateDate(typeof payload.date === "string" ? payload.date : undefined),
       updated: validateDate(typeof payload.updated === "string" ? payload.updated : undefined, ""),
-      description: String(payload.description ?? "").trim(),
       tags: normalizeTags(payload.tags),
       status,
-      lang: typeof payload.lang === "string" && payload.lang.trim() ? payload.lang.trim() : "en",
+      en,
+      "pt-BR": pt,
     };
 
-    const body = String(payload.body ?? "");
     await mkdir(POSTS_DIR, { recursive: true });
 
     const hadTarget = existsSync(targetFile);
@@ -484,7 +514,7 @@ async function handleApi(req: Request, url: URL): Promise<Response> {
     const oldFile = isRename && previousSlug ? path.join(POSTS_DIR, `${previousSlug}.md`) : null;
     const prevOldContent = oldFile && existsSync(oldFile) ? await Bun.file(oldFile).text() : null;
 
-    await Bun.write(targetFile, serializePostMarkdown(meta, body));
+    await Bun.write(targetFile, serializePostMarkdown(postInput));
     if (oldFile && prevOldContent !== null) {
       await unlink(oldFile);
     }
@@ -505,10 +535,15 @@ async function handleApi(req: Request, url: URL): Promise<Response> {
       const message = err instanceof Error ? err.message : "Failed to build site";
       return errorResponse(message, 400);
     }
+
     const savedPost: Post = {
-      ...meta,
-      body,
-      readingTime: estimateReadingTime(body),
+      slug: postInput.slug,
+      date: postInput.date,
+      ...(postInput.updated ? { updated: postInput.updated } : {}),
+      tags: postInput.tags,
+      status: postInput.status,
+      en: { ...en, readingTime: estimateReadingTime(en.body) },
+      "pt-BR": { ...pt, readingTime: estimateReadingTime(pt.body) },
       filePath: targetFile,
     };
     const git = await getGitSummary();
@@ -535,24 +570,24 @@ async function handleApi(req: Request, url: URL): Promise<Response> {
     const payload = (await req.json().catch(() => null)) as Record<string, unknown> | null;
     if (!payload) return errorResponse("Invalid JSON payload", 400);
 
-    const body = String(payload.body ?? "");
-    const title = String(payload.title ?? "").trim() || "Untitled post";
-    const slug = validateSlug(String(payload.slug ?? "")) || slugify(title) || "preview";
+    const locale = normalizeLocale(payload.locale);
+    const en = extractLocalized(payload.en);
+    const pt = extractLocalized(payload["pt-BR"] ?? payload.pt);
+    const slug =
+      validateSlug(String(payload.slug ?? "")) || slugify(en.title || pt.title) || "preview";
+
     const post: Post = {
-      title,
       slug,
       date: validateDate(typeof payload.date === "string" ? payload.date : undefined),
       updated: validateDate(typeof payload.updated === "string" ? payload.updated : undefined, ""),
-      description: String(payload.description ?? "").trim(),
       tags: normalizeTags(payload.tags),
       status: payload.status === "published" ? "published" : "draft",
-      lang: typeof payload.lang === "string" && payload.lang.trim() ? payload.lang.trim() : "en",
-      body,
-      readingTime: estimateReadingTime(body),
+      en: { ...en, readingTime: estimateReadingTime(en.body) },
+      "pt-BR": { ...pt, readingTime: estimateReadingTime(pt.body) },
       filePath: path.join(POSTS_DIR, `${slug}.md`),
     };
 
-    const html = renderPostPageHtml(post, undefined, { preview: true });
+    const html = renderPostPageHtml(post, undefined, { preview: true, locale });
     return new Response(html, {
       status: 200,
       headers: securityHeaders({

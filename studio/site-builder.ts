@@ -7,21 +7,40 @@ import { escapeHtml, renderMarkdownToHtml, slugify } from "./markdown.ts";
 
 export { renderMarkdownToHtml, slugify };
 
-export interface PostMeta {
+export interface LocalizedMeta {
   title: string;
+  description: string;
+}
+
+export interface LocalizedContent extends LocalizedMeta {
+  body: string; // Raw Markdown body
+  readingTime: number; // Estimated minutes (>= 1)
+}
+
+export interface PostMeta {
   slug: string;
   date: string; // YYYY-MM-DD
   updated?: string; // YYYY-MM-DD (optional)
-  description: string;
   tags: string[];
   status: "draft" | "published";
-  lang: string; // "en" | "pt-BR" etc., default "en"
+  en: LocalizedMeta;
+  "pt-BR": LocalizedMeta;
 }
 
 export interface Post extends PostMeta {
-  body: string; // Raw Markdown body
-  readingTime: number; // Estimated minutes (>= 1)
+  en: LocalizedContent;
+  "pt-BR": LocalizedContent;
   filePath: string; // Absolute path to content/posts/<slug>.md
+}
+
+export interface PostInput {
+  slug: string;
+  date: string;
+  updated?: string;
+  tags: string[];
+  status: "draft" | "published";
+  en: { title: string; description: string; body: string };
+  "pt-BR": { title: string; description: string; body: string };
 }
 
 export interface BuildResult {
@@ -40,7 +59,7 @@ export type Locale = "en" | "pt-BR";
 
 const LOCALES: Locale[] = ["en", "pt-BR"];
 
-/** Interface text. Post content is never translated. */
+/** Interface text for each site language. */
 const UI = {
   en: {
     base: "", // Prefix of every route in this language
@@ -157,11 +176,76 @@ function parseFrontmatter(source: string): Record<string, string | string[]> {
   return fields;
 }
 
-export function parsePostMarkdown(raw: string, fallbackSlug = ""): { meta: PostMeta; body: string } {
+function parseBilingualBodies(rawBody: string, fallbackLocale: Locale): Record<Locale, string> {
+  const lines = rawBody.split("\n");
+  const buckets: Record<Locale, string[]> = { en: [], "pt-BR": [] };
+  let active: Locale | null = null;
+  let fenceChar = "";
+  let fenceLen = 0;
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    const fence = /^(`{3,}|~{3,})/.exec(trimmed);
+    if (fence) {
+      const ch = fence[1]![0]!;
+      const len = fence[1]!.length;
+      if (!fenceChar) {
+        fenceChar = ch;
+        fenceLen = len;
+      } else if (ch === fenceChar && len >= fenceLen && trimmed === ch.repeat(len)) {
+        fenceChar = "";
+        fenceLen = 0;
+      }
+    }
+
+    if (!fenceChar) {
+      const marker = /^<!--\s*lang\s*:\s*(en|pt-br|pt)\s*-->$/i.exec(trimmed);
+      if (marker) {
+        active = marker[1]!.toLowerCase().startsWith("pt") ? "pt-BR" : "en";
+        continue;
+      }
+    }
+
+    if (active) {
+      buckets[active].push(line);
+    }
+  }
+
+  const clean = (arr: string[]) => arr.join("\n").replace(/^(?:[ \t]*\n)+/, "").trimEnd();
+  if (active === null) {
+    // Legacy single-language file without markers
+    const body = rawBody.replace(/^(?:[ \t]*\n)+/, "").trimEnd();
+    return {
+      en: fallbackLocale === "en" ? body : "",
+      "pt-BR": fallbackLocale === "pt-BR" ? body : "",
+    };
+  }
+  return {
+    en: clean(buckets.en),
+    "pt-BR": clean(buckets["pt-BR"]),
+  };
+}
+
+export function getMissingTranslationFields(post: {
+  en: { title: string; body: string };
+  "pt-BR": { title: string; body: string };
+}): string[] {
+  const missing: string[] = [];
+  if (!post.en.title.trim()) missing.push("EN title");
+  if (!post.en.body.trim()) missing.push("EN content");
+  if (!post["pt-BR"].title.trim()) missing.push("PT title");
+  if (!post["pt-BR"].body.trim()) missing.push("PT content");
+  return missing;
+}
+
+export function parsePostMarkdown(
+  raw: string,
+  fallbackSlug = "",
+): { meta: PostMeta; bodies: Record<Locale, string> } {
   const source = raw.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
   const match = /^---[ \t]*\n(?:([\s\S]*?)\n)?---[ \t]*(?:\n|$)/.exec(source);
   const fields = match ? parseFrontmatter(match[1] ?? "") : {};
-  const body = source.slice(match?.[0].length ?? 0).replace(/^(?:[ \t]*\n)+/, "").trimEnd();
+  const rawBody = source.slice(match?.[0].length ?? 0);
 
   const text = (key: string): string => {
     const value = fields[key];
@@ -170,36 +254,56 @@ export function parsePostMarkdown(raw: string, fallbackSlug = ""): { meta: PostM
   const list = (value: string | string[] | undefined): string[] =>
     (Array.isArray(value) ? value : (value ?? "").split(",")).map((tag) => tag.trim()).filter(Boolean);
 
-  const slug = slugify(text("slug")) || slugify(fallbackSlug) || slugify(text("title")) || "untitled";
+  const legacyLang: Locale = normalizeLang(text("lang") || "en").toLowerCase().startsWith("pt") ? "pt-BR" : "en";
+  const hasBilingualKeys =
+    "title_en" in fields || "title_pt" in fields || "description_en" in fields || "description_pt" in fields;
+
+  const enTitle = hasBilingualKeys ? text("title_en") : legacyLang === "en" ? text("title") : "";
+  const ptTitle = hasBilingualKeys ? text("title_pt") : legacyLang === "pt-BR" ? text("title") : "";
+  const enDesc = hasBilingualKeys ? text("description_en") : legacyLang === "en" ? text("description") : "";
+  const ptDesc = hasBilingualKeys ? text("description_pt") : legacyLang === "pt-BR" ? text("description") : "";
+
+  const slug = slugify(text("slug")) || slugify(fallbackSlug) || slugify(enTitle || ptTitle) || "untitled";
   const meta: PostMeta = {
-    title: text("title") || slug,
     slug,
     date: text("date"),
-    description: text("description"),
     tags: [...new Set(list(fields.tags))],
     status: text("status").toLowerCase() === "published" ? "published" : "draft",
-    lang: normalizeLang(text("lang") || "en"),
+    en: { title: enTitle, description: enDesc },
+    "pt-BR": { title: ptTitle, description: ptDesc },
   };
   if (text("updated")) meta.updated = text("updated");
-  return { meta, body };
+
+  const bodies = parseBilingualBodies(rawBody, legacyLang);
+  return { meta, bodies };
 }
 
-export function serializePostMarkdown(meta: PostMeta, body: string): string {
+export function serializePostMarkdown(post: PostInput): string {
   const oneLine = (value: string) => JSON.stringify(value.replace(/\s+/g, " ").trim());
+  const cleanBody = (body: string) => body.replace(/\r\n?/g, "\n").replace(/^(?:[ \t]*\n)+/, "").trimEnd();
   const lines = [
     "---",
-    `title: ${oneLine(meta.title)}`,
-    `slug: ${meta.slug}`,
-    `date: ${meta.date}`,
-    ...(meta.updated ? [`updated: ${meta.updated}`] : []),
-    `description: ${oneLine(meta.description)}`,
-    `tags: [${meta.tags.map(oneLine).join(", ")}]`,
-    `status: ${meta.status}`,
-    `lang: ${meta.lang}`,
+    `slug: ${post.slug}`,
+    `date: ${post.date}`,
+    ...(post.updated ? [`updated: ${post.updated}`] : []),
+    `tags: [${post.tags.map(oneLine).join(", ")}]`,
+    `status: ${post.status}`,
+    `title_en: ${oneLine(post.en.title)}`,
+    `description_en: ${oneLine(post.en.description)}`,
+    `title_pt: ${oneLine(post["pt-BR"].title)}`,
+    `description_pt: ${oneLine(post["pt-BR"].description)}`,
     "---",
   ];
-  const content = body.replace(/\r\n?/g, "\n").replace(/^(?:[ \t]*\n)+/, "").trimEnd();
-  return `${lines.join("\n")}\n${content ? `\n${content}\n` : ""}`;
+  const enBody = cleanBody(post.en.body);
+  const ptBody = cleanBody(post["pt-BR"].body);
+  const sections = [
+    "<!-- lang:en -->",
+    ...(enBody ? [enBody] : []),
+    "",
+    "<!-- lang:pt-BR -->",
+    ...(ptBody ? [ptBody] : []),
+  ];
+  return `${lines.join("\n")}\n\n${sections.join("\n")}\n`;
 }
 
 export function estimateReadingTime(markdown: string): number {
@@ -929,10 +1033,8 @@ interface Page {
   main: string;
 }
 
-const isPortuguese = (lang: string) => lang.toLowerCase().startsWith("pt");
-
-/** The site language a post belongs to; its page there is the canonical one. */
-const nativeLocale = (post: PostMeta): Locale => (isPortuguese(post.lang) ? "pt-BR" : "en");
+const postPath = (post: PostMeta, locale: Locale) => `${UI[locale].base}/blog/${post.slug}`;
+const localizedPostUrl = (post: PostMeta, locale: Locale) => SITE_URL + postPath(post, locale);
 
 /** EN | PT links to the same route in the other language. */
 function renderLangSwitch(path: string, locale: Locale): string {
@@ -1048,9 +1150,6 @@ function renderTags(tags: string[]): string {
   return tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
 }
 
-const postPath = (post: PostMeta, locale: Locale) => `${UI[locale].base}/blog/${post.slug}`;
-const canonicalPostUrl = (post: PostMeta) => SITE_URL + postPath(post, nativeLocale(post));
-
 // ---------------------------------------------------------------------------
 // Pages
 // ---------------------------------------------------------------------------
@@ -1060,14 +1159,12 @@ export function renderPostPageHtml(
   nav: { prev?: Post; next?: Post } = {},
   options: { preview?: boolean; locale?: Locale } = {},
 ): string {
-  const locale = options.locale ?? nativeLocale(post);
+  const locale = options.locale ?? "en";
   const t = UI[locale];
-  const url = canonicalPostUrl(post);
-  // The article carries the post's language; interface text inside it switches back.
-  const differs = post.lang.toLowerCase() !== locale.toLowerCase();
-  const articleLang = differs ? ` lang="${escapeHtml(post.lang)}"` : "";
-  const ui = differs ? ` lang="${locale}"` : "";
-  const description = post.description || post.title;
+  const content = post[locale];
+  const displayTitle = content.title || (locale === "pt-BR" ? "Sem título (PT)" : "Untitled (EN)");
+  const url = localizedPostUrl(post, locale);
+  const description = content.description || displayTitle;
   const published = isValidDate(post.date) ? post.date : undefined;
   const modified = post.updated && isValidDate(post.updated) ? post.updated : undefined;
 
@@ -1083,7 +1180,7 @@ export function renderPostPageHtml(
   const navLink = (target: Post | undefined, label: string, rel: "prev" | "next") =>
     target
       ? `
-            <a class="${rel}" href="${postPath(target, locale)}" rel="${rel}"><span class="post-nav-label">${label}</span><span class="post-nav-title" lang="${escapeHtml(target.lang)}">${escapeHtml(target.title)}</span></a>`
+            <a class="${rel}" href="${postPath(target, locale)}" rel="${rel}"><span class="post-nav-label">${label}</span><span class="post-nav-title">${escapeHtml(target[locale].title || target.slug)}</span></a>`
       : "";
   const siblings =
     nav.prev || nav.next
@@ -1097,12 +1194,15 @@ export function renderPostPageHtml(
       ? `      <p class="preview-banner">${t.draftPreview}</p>\n`
       : "";
   const updated = modified ? `\n            <span>${t.updated} ${renderDate(modified, locale, "long")}</span>` : "";
-  const lead = post.description ? `\n          <p class="lead">${escapeHtml(post.description)}</p>` : "";
+  const lead = content.description ? `\n          <p class="lead">${escapeHtml(content.description)}</p>` : "";
   const tags = post.tags.length ? `\n          <div class="tags">${renderTags(post.tags)}</div>` : "";
+  const renderedBody = content.body.trim()
+    ? renderMarkdownToHtml(content.body)
+    : `<p><em>${locale === "pt-BR" ? "Nenhum conteúdo em português escrito ainda." : "No English content written yet."}</em></p>`;
 
   return renderPage({
-    title: `${post.title} | ${AUTHOR}`,
-    ogTitle: post.title,
+    title: `${displayTitle} | ${AUTHOR}`,
+    ogTitle: displayTitle,
     description,
     path: `/blog/${post.slug}`,
     canonicalUrl: url,
@@ -1112,14 +1212,14 @@ export function renderPostPageHtml(
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
-      headline: post.title,
+      headline: displayTitle,
       description,
       url,
       mainEntityOfPage: url,
       image: OG_IMAGE,
       datePublished: published,
       dateModified: modified ?? published,
-      inLanguage: post.lang,
+      inLanguage: locale,
       keywords: post.tags.length ? post.tags : undefined,
       author: { "@type": "Person", name: AUTHOR, url: `${SITE_URL}/` },
     },
@@ -1128,19 +1228,19 @@ export function renderPostPageHtml(
     blogLinkAttr: 'class="is-section"',
     main: `${banner}      <a class="back-link" href="${t.base}/blog">← ${t.allPosts}</a>
 
-      <article class="terminal" aria-labelledby="post-title"${articleLang}>
+      <article class="terminal" aria-labelledby="post-title">
 ${renderTerminalBar(`${post.slug}.md`)}
         <header class="post-header">
-          <div class="post-meta"${ui}>
+          <div class="post-meta">
             ${renderDate(post.date, locale, "long")}${updated}
-            <span>${post.readingTime} ${t.minRead}</span>
+            <span>${content.readingTime} ${t.minRead}</span>
           </div>
-          <h1 id="post-title">${escapeHtml(post.title)}</h1>${lead}${tags}
+          <h1 id="post-title">${escapeHtml(displayTitle)}</h1>${lead}${tags}
         </header>
         <div class="prose">
-${renderMarkdownToHtml(post.body)}
+${renderedBody}
         </div>
-        <footer class="post-footer"${ui}>${siblings}
+        <footer class="post-footer">${siblings}
           <div class="actions">
             <a class="button" href="${t.base}/blog">${t.backToPosts}</a>
             <a class="button" href="${t.base}/blog/feed.xml">${RSS_ICON} RSS</a>
@@ -1154,18 +1254,16 @@ export function renderBlogIndexHtml(publishedPosts: Post[], locale: Locale = "en
   const t = UI[locale];
   const rows = publishedPosts
     .map((post) => {
-      const lang = escapeHtml(post.lang);
-      const description = post.description
-        ? `\n                <span class="post-description" lang="${lang}">${escapeHtml(post.description)}</span>`
+      const content = post[locale];
+      const description = content.description
+        ? `\n                <span class="post-description">${escapeHtml(content.description)}</span>`
         : "";
-      const badge =
-        nativeLocale(post) !== locale ? ` <span class="lang-badge">${escapeHtml(post.lang.toUpperCase())}</span>` : "";
       const tags = post.tags.length ? `\n                <span class="tags">${renderTags(post.tags)}</span>` : "";
       return `          <li>
             <a class="post-row" href="${postPath(post, locale)}">
               <span>
-                <span class="post-meta">${renderDate(post.date, locale, "short")} <span>${post.readingTime} ${t.minRead}</span>${badge}</span>
-                <span class="post-title" lang="${lang}">${escapeHtml(post.title)}</span>${description}${tags}
+                <span class="post-meta">${renderDate(post.date, locale, "short")} <span>${content.readingTime} ${t.minRead}</span></span>
+                <span class="post-title">${escapeHtml(content.title)}</span>${description}${tags}
               </span>
               <span class="arrow" aria-hidden="true">›</span>
             </a>
@@ -1202,10 +1300,10 @@ ${rows}
       blogPost: publishedPosts.length
         ? publishedPosts.map((post) => ({
             "@type": "BlogPosting",
-            headline: post.title,
-            url: canonicalPostUrl(post),
+            headline: post[locale].title,
+            url: localizedPostUrl(post, locale),
             datePublished: post.date,
-            inLanguage: post.lang,
+            inLanguage: locale,
           }))
         : undefined,
     },
@@ -1243,15 +1341,16 @@ export function renderRssFeedXml(publishedPosts: Post[], locale: Locale = "en"):
   const posts = [...publishedPosts].sort(byNewest);
   const items = posts
     .map((post) => {
-      const url = SITE_URL + postPath(post, locale);
+      const content = post[locale];
+      const url = localizedPostUrl(post, locale);
       const categories = post.tags.map((tag) => `\n      <category>${escapeXml(tag)}</category>`).join("");
       return `
     <item>
-      <title>${escapeXml(post.title)}</title>
+      <title>${escapeXml(content.title)}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${toRfc822(post.date)}</pubDate>
-      <description>${escapeXml(post.description || post.title)}</description>${categories}
+      <description>${escapeXml(content.description || content.title)}</description>${categories}
     </item>`;
     })
     .join("");
@@ -1283,7 +1382,9 @@ export function renderSitemapXml(publishedPosts: Post[]): string {
         [`${base}/contact`],
       ];
     }),
-    ...publishedPosts.map((post): [string, string] => [canonicalPostUrl(post), lastChanged(post)]),
+    ...publishedPosts.flatMap((post): [string, string][] =>
+      LOCALES.map((locale) => [localizedPostUrl(post, locale), lastChanged(post)]),
+    ),
   ];
   const urls = entries
     .map(([url, lastmod]) => {
@@ -1315,8 +1416,21 @@ export function loadAllPosts(rootDir: string = DEFAULT_ROOT): Post[] {
     .filter((name) => name.endsWith(".md") && !name.startsWith("."))
     .map((name) => {
       const filePath = join(dir, name);
-      const { meta, body } = parsePostMarkdown(readFileSync(filePath, "utf8"), basename(name, ".md"));
-      return { ...meta, body, readingTime: estimateReadingTime(body), filePath };
+      const { meta, bodies } = parsePostMarkdown(readFileSync(filePath, "utf8"), basename(name, ".md"));
+      return {
+        ...meta,
+        en: {
+          ...meta.en,
+          body: bodies.en,
+          readingTime: estimateReadingTime(bodies.en),
+        },
+        "pt-BR": {
+          ...meta["pt-BR"],
+          body: bodies["pt-BR"],
+          readingTime: estimateReadingTime(bodies["pt-BR"]),
+        },
+        filePath,
+      };
     })
     .sort(byNewest);
 }
@@ -1330,6 +1444,12 @@ function validatePublished(posts: Post[]): void {
     if (!isValidDate(post.date)) throw new Error(`${file}: "date" must be a valid YYYY-MM-DD date.`);
     if (post.updated && !isValidDate(post.updated)) {
       throw new Error(`${file}: "updated" must be a valid YYYY-MM-DD date.`);
+    }
+    const missing = getMissingTranslationFields(post);
+    if (missing.length > 0) {
+      throw new Error(
+        `${file}: published posts require content in both English and Portuguese (missing: ${missing.join(", ")}).`,
+      );
     }
     const other = seen.get(post.slug);
     if (other) throw new Error(`${file}: the slug "${post.slug}" is already used by ${other}.`);
