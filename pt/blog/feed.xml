@@ -6,5 +6,13 @@
     <description>Blog de Luiz Paes — notas sobre software, Linux, self-hosting, as ferramentas que construo e o que mais eu tiver pra falar.</description>
     <language>pt-BR</language>
     <atom:link href="https://www.luizpaes.dev/pt/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Olá, mundo!</title>
+      <link>https://www.luizpaes.dev/pt/blog/hello-world</link>
+      <guid isPermaLink="true">https://www.luizpaes.dev/pt/blog/hello-world</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Olá, mundo!</description>
+    </item>
   </channel>
 </rss>

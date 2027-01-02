@@ -38,7 +38,16 @@
       "@type": "Person",
       "name": "Luiz Paes",
       "url": "https://www.luizpaes.dev/"
-    }
+    },
+    "blogPost": [
+      {
+        "@type": "BlogPosting",
+        "headline": "Hello, world!",
+        "url": "https://www.luizpaes.dev/blog/hello-world",
+        "datePublished": "2027-01-01",
+        "inLanguage": "en"
+      }
+    ]
   }
   </script>
   <style>
@@ -518,12 +527,17 @@
           <span class="dot"></span>
           <span class="term-name">blog.sh</span>
         </div>
-        <div class="terminal-body">
-          <p class="empty">No posts published yet.</p>
-          <div class="actions">
-            <a class="button" href="/projects">See projects</a>
-          </div>
-        </div>
+        <ul class="posts-list">
+          <li>
+            <a class="post-row" href="/blog/hello-world">
+              <span>
+                <span class="post-meta"><time datetime="2027-01-01">Jan 1, 2027</time> <span>1 min read</span></span>
+                <span class="post-title">Hello, world!</span>
+              </span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
+        </ul>
       </section>
     </main>
 

@@ -8,6 +8,7 @@
   </url>
   <url>
     <loc>https://www.luizpaes.dev/blog</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.luizpaes.dev/contact</loc>
@@ -20,8 +21,17 @@
   </url>
   <url>
     <loc>https://www.luizpaes.dev/pt/blog</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.luizpaes.dev/pt/contact</loc>
+  </url>
+  <url>
+    <loc>https://www.luizpaes.dev/blog/hello-world</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.luizpaes.dev/pt/blog/hello-world</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>

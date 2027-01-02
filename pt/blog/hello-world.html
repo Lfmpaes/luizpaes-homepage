@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131313">
+  <title>Olá, mundo! | Luiz Paes</title>
+  <meta name="description" content="Olá, mundo!">
+  <link rel="canonical" href="https://www.luizpaes.dev/pt/blog/hello-world">
+  <link rel="alternate" hreflang="en" href="https://www.luizpaes.dev/blog/hello-world">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.luizpaes.dev/pt/blog/hello-world">
+  <link rel="alternate" hreflang="x-default" href="https://www.luizpaes.dev/blog/hello-world">
+  <link rel="alternate" type="application/rss+xml" title="Luiz Paes — Blog" href="/pt/blog/feed.xml">
+  <link rel="preload" href="/assets/fonts/geist-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Luiz Paes">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Olá, mundo!">
+  <meta property="og:description" content="Olá, mundo!">
+  <meta property="og:url" content="https://www.luizpaes.dev/pt/blog/hello-world">
+  <meta property="og:image" content="https://www.luizpaes.dev/assets/img/og-image-v1.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Luiz Paes — Desenvolvedor de Software, luizpaes.dev">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Olá, mundo!">
+  <meta name="twitter:description" content="Olá, mundo!">
+  <meta name="twitter:image" content="https://www.luizpaes.dev/assets/img/og-image-v1.png">
+  <meta property="article:published_time" content="2027-01-01">
+  <meta property="article:modified_time" content="2027-01-01">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Olá, mundo!",
+    "description": "Olá, mundo!",
+    "url": "https://www.luizpaes.dev/pt/blog/hello-world",
+    "mainEntityOfPage": "https://www.luizpaes.dev/pt/blog/hello-world",
+    "image": "https://www.luizpaes.dev/assets/img/og-image-v1.png",
+    "datePublished": "2027-01-01",
+    "dateModified": "2027-01-01",
+    "inLanguage": "pt-BR",
+    "author": {
+      "@type": "Person",
+      "name": "Luiz Paes",
+      "url": "https://www.luizpaes.dev/"
+    }
+  }
+  </script>
+  <style>
+    @font-face {
+      font-family: "Geist";
+      src: url("/assets/fonts/geist-latin-v1.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #131313;
+      --canvas: #0e0e0e;
+      --surface: #111827;
+      --surface-2: #201f1f;
+      --accent: #06b6d4;
+      --accent-bright: #4cd7f6;
+      --headline: #e5e2e1;
+      --body: #bcc9cd;
+      --border: #3d494c;
+      --border-strong: #5a6c72;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--body);
+      font-family: "Geist", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    svg { display: block; width: 20px; height: 20px; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 100;
+      padding: 8px 16px;
+      background: var(--accent-bright);
+      color: #003640;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus-visible {
+      transform: translateY(0);
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background-image: radial-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .topbar,
+    .footer {
+      background: var(--bg);
+      border-color: var(--border);
+      border-style: solid;
+    }
+
+    .topbar { border-width: 0 0 1px; }
+    .footer { border-width: 1px 0 0; }
+
+    .bar-inner {
+      width: min(100%, 640px);
+      min-height: 64px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      border-radius: 4px;
+      color: var(--accent-bright);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .brand svg { color: var(--accent); }
+    .brand:hover { color: var(--headline); }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 12px;
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 4px;
+      border-bottom: 2px solid transparent;
+      border-radius: 2px;
+      color: var(--body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .nav a[aria-current="page"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--accent-bright);
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      margin-right: -8px;
+      color: var(--border-strong);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .lang-switch a,
+    .lang-switch [aria-current="true"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 2px;
+      color: var(--body);
+      text-decoration: none;
+    }
+
+    .lang-switch [aria-current="true"] {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .lang-switch a:hover,
+    .lang-switch a:focus-visible {
+      color: var(--accent-bright);
+    }
+
+    .lang-switch a:focus-visible { outline-offset: -2px; }
+
+    .main {
+      width: min(100%, 640px);
+      margin: 0 auto;
+      padding: 64px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--headline);
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .terminal {
+      width: 100%;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    .terminal-bar {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot {
+      flex: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      opacity: 0.55;
+    }
+
+    .term-name {
+      min-width: 0;
+      margin-left: auto;
+      overflow: hidden;
+      color: rgba(188, 201, 205, 0.65);
+      font-size: 13px;
+      line-height: 1.4;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 16px;
+      color: var(--body);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--body);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .lang-badge {
+      padding: 0 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--body);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--headline);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .button svg { width: 16px; height: 16px; }
+    .button:hover { border-color: var(--accent); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer .bar-inner {
+      min-height: 72px;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .copyright {
+      color: rgba(188, 201, 205, 0.8);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .nav a.is-section {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Let wide code and tables scroll instead of widening the page. */
+    .page { grid-template-columns: minmax(0, 1fr); }
+    .main { gap: 16px; }
+
+    .preview-banner {
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      color: var(--accent-bright);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .back-link {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      border-radius: 4px;
+      color: var(--accent-bright);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back-link:hover { color: var(--headline); }
+
+    .post-header {
+      padding: 32px;
+      display: grid;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 { overflow-wrap: anywhere; }
+
+    .lead {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .prose {
+      padding: 32px;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .prose > * { margin: 0 0 20px; }
+    .prose > :last-child { margin-bottom: 0; }
+
+    .prose h2,
+    .prose h3,
+    .prose h4 {
+      color: var(--headline);
+      font-weight: 700;
+      line-height: 1.3;
+      scroll-margin-top: 24px;
+    }
+
+    .prose h2 { margin-top: 40px; margin-bottom: 16px; font-size: 24px; font-weight: 800; }
+    .prose h3 { margin-top: 32px; margin-bottom: 12px; font-size: 20px; }
+    .prose h4 { margin-top: 24px; margin-bottom: 8px; font-size: 16px; }
+    .prose > :first-child { margin-top: 0; }
+    .prose strong { color: var(--headline); font-weight: 700; }
+
+    .prose a {
+      color: var(--accent-bright);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .prose a:hover { color: var(--headline); }
+
+    .prose ul,
+    .prose ol { padding-left: 24px; }
+
+    .prose li { margin: 4px 0; }
+    .prose li::marker { color: var(--accent); }
+    .prose li > p,
+    .prose li > .code-block { margin: 8px 0; }
+    .prose li > ul,
+    .prose li > ol { margin: 4px 0; }
+
+    .prose blockquote {
+      padding: 4px 0 4px 16px;
+      border-left: 2px solid var(--accent);
+    }
+
+    .prose blockquote > * { margin: 0 0 12px; }
+    .prose blockquote > :last-child { margin-bottom: 0; }
+
+    .prose code {
+      padding: 2px 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--headline);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.875em;
+    }
+
+    .code-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .code-lang {
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .prose pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      line-height: 1.6;
+      overflow-wrap: normal;
+      tab-size: 2;
+    }
+
+    .prose pre code {
+      padding: 0;
+      background: none;
+      border: 0;
+      font-size: 13px;
+    }
+
+    .prose pre:focus-visible,
+    .table-wrap:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 3px;
+    }
+
+    .prose img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+    }
+
+    .prose p img { display: inline-block; vertical-align: middle; }
+
+    .prose figcaption {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-wrap: normal;
+    }
+
+    .prose th,
+    .prose td {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .prose th {
+      background: var(--surface-2);
+      color: var(--headline);
+      font-weight: 600;
+    }
+
+    .prose hr {
+      height: 1px;
+      margin: 32px 0;
+      background: var(--border);
+      border: 0;
+    }
+
+    .post-footer {
+      padding: 24px 32px;
+      display: grid;
+      gap: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .post-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .post-nav a {
+      min-width: 0;
+      padding: 12px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      text-decoration: none;
+    }
+
+    .post-nav a:hover { border-color: var(--accent); }
+    .post-nav .next { grid-column: 2; text-align: right; }
+
+    .post-nav-label {
+      display: block;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .post-nav-title {
+      display: block;
+      color: var(--headline);
+      font-weight: 600;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 640px) {
+      .bar-inner { min-height: 56px; }
+      .brand { font-size: 16px; }
+      .nav a { min-height: 44px; }
+      .nav { order: 3; width: 100%; }
+      .lang-switch a,
+      .lang-switch [aria-current="true"] { min-height: 44px; }
+      .main { justify-content: flex-start; padding: 32px 16px 38px; }
+      h1 { font-size: 24px; }
+      .back-link { min-height: 44px; }
+      .post-header,
+      .prose { padding: 24px 20px; }
+      .lead { font-size: 14px; }
+      .prose { font-size: 15px; }
+      .prose h2 { margin-top: 32px; font-size: 20px; }
+      .prose h3 { margin-top: 24px; font-size: 18px; }
+      .prose > :first-child { margin-top: 0; }
+      .post-footer { padding: 20px; }
+      .post-nav { grid-template-columns: 1fr; }
+      .post-nav .next { grid-column: 1; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+  <div class="page">
+    <header class="topbar">
+      <div class="bar-inner">
+        <a class="brand" href="/pt">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m7 9 3 3-3 3"/><path d="M12 15h5"/></svg>
+          <span>luizpaes.dev</span>
+        </a>
+        <nav class="nav" aria-label="Navegação principal">
+          <a href="/pt">Início</a>
+          <a href="/pt/projects">Projetos</a>
+          <a href="/pt/blog" class="is-section">Blog</a>
+          <a href="/pt/contact">Contato</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <a href="/blog/hello-world" hreflang="en" lang="en" aria-label="English (EN)">EN</a>
+          <span aria-hidden="true">|</span>
+          <span aria-current="true">PT</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="main">
+      <a class="back-link" href="/pt/blog">← Todos os posts</a>
+
+      <article class="terminal" aria-labelledby="post-title">
+        <div class="terminal-bar" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="term-name">hello-world.md</span>
+        </div>
+        <header class="post-header">
+          <div class="post-meta">
+            <time datetime="2027-01-01">1 de janeiro de 2027</time>
+            <span>1 min de leitura</span>
+          </div>
+          <h1 id="post-title">Olá, mundo!</h1>
+        </header>
+        <div class="prose">
+<p>Sejam bem-vindos ao meu blog!</p>
+<p>Criei esse espaço principalmente para divulgar meus projetos pessoais, as motivações por trás deles e os bastidores da criação e desenvolvimento.</p>
+<p>Além de tech, quero aproveitar este canal para falar dos mais diversos assuntos que me interessam, como música, cultura pop, meu futuro livro, e os mais diversos tópicos.</p>
+<p>Muito obrigado pelo acesso, um feliz ano novo e um abraço!</p>
+        </div>
+        <footer class="post-footer">
+          <div class="actions">
+            <a class="button" href="/pt/blog">Voltar para todos os posts</a>
+            <a class="button" href="/pt/blog/feed.xml"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg> RSS</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="bar-inner">
+        <span class="copyright">© 2026 Luiz Paes</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

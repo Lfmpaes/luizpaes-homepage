@@ -6,5 +6,13 @@
     <description>Luiz Paes’s blog — notes on software, Linux, self-hosting, the tools I build, and whatever else is on my mind.</description>
     <language>en</language>
     <atom:link href="https://www.luizpaes.dev/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Hello, world!</title>
+      <link>https://www.luizpaes.dev/blog/hello-world</link>
+      <guid isPermaLink="true">https://www.luizpaes.dev/blog/hello-world</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Hello, world!</description>
+    </item>
   </channel>
 </rss>

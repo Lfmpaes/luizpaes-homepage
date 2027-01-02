@@ -1,50 +1,28 @@
 ---
 slug: hello-world
 date: 2027-01-01
-tags: ["meta", "markdown"]
-status: draft
-title_en: "Hello, world"
-description_en: "A starter bilingual draft that shows what posts on this blog can contain. Edit or replace it before publishing."
-title_pt: "Olá, mundo"
-description_pt: "Um rascunho bilíngue inicial que mostra o que os posts deste blog podem conter. Edite ou substitua antes de publicar."
+tags: []
+status: published
+title_en: "Hello, world!"
+description_en: ""
+title_pt: "Olá, mundo!"
+description_pt: ""
 ---
 
 <!-- lang:en -->
-This is a starter draft. It stays out of the public site until `status` changes from `draft` to `published`, so use it to try out the studio.
+Welcome to my blog!
 
-## Writing
+I created this space primarily to share my personal projects, the motivations behind them, and a behind-the-scenes look at their creation and development.
 
-Every post carries both English and Portuguese versions in one file under `content/posts/`. You can write **bold**, *italic*, ~~struck~~ text, and links to [projects](/projects) or [other sites](https://github.com/Lfmpaes).
+Beyond tech, I want to use this channel to talk about all kinds of topics that interest me—like music, pop culture, my upcoming book, and whatever else comes to mind.
 
-- One bilingual file per post
-- No JavaScript in the published page
-- Drafts stay private in the studio
-
-> Small, sharp software starts with a small, sharp note about why it should exist.
-
-## Code
-
-```sh
-# Rebuild the blog from content/posts
-bun run studio/site-builder.ts
-```
+Thanks so much for stopping by, Happy New Year, and take care!
 
 <!-- lang:pt-BR -->
-Este é um rascunho inicial. Ele fica fora do site público até o `status` mudar de `draft` para `published`, então use-o para testar o editor.
+Sejam bem-vindos ao meu blog!
 
-## Escrevendo
+Criei esse espaço principalmente para divulgar meus projetos pessoais, as motivações por trás deles e os bastidores da criação e desenvolvimento.
 
-Cada post guarda as versões em inglês e português em um único arquivo dentro de `content/posts/`. Você pode usar **negrito**, *itálico*, ~~tachado~~ e links para [projetos](/pt/projects) ou [outros sites](https://github.com/Lfmpaes).
+Além de tech, quero aproveitar este canal para falar dos mais diversos assuntos que me interessam, como música, cultura pop, meu futuro livro, e os mais diversos tópicos.
 
-- Um arquivo bilíngue por post
-- Zero JavaScript na página publicada
-- Rascunhos ficam privados no editor
-
-> Software pequeno e afiado começa com uma nota curta sobre por que ele deveria existir.
-
-## Código
-
-```sh
-# Regerar o blog a partir de content/posts
-bun run studio/site-builder.ts
-```
+Muito obrigado pelo acesso, um feliz ano novo e um abraço!
