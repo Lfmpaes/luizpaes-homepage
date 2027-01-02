@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#131313">
   <meta name="description" content="Contact Luiz Paes through email, LinkedIn, or GitHub.">
   <link rel="canonical" href="https://www.luizpaes.dev/contact">
+  <link rel="alternate" hreflang="en" href="https://www.luizpaes.dev/contact">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.luizpaes.dev/pt/contact">
+  <link rel="alternate" hreflang="x-default" href="https://www.luizpaes.dev/contact">
   <meta property="og:site_name" content="Luiz Paes">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Contact | Luiz Paes">
@@ -19,6 +22,7 @@
   <meta name="twitter:title" content="Contact | Luiz Paes">
   <meta name="twitter:description" content="Contact Luiz Paes through email, LinkedIn, or GitHub.">
   <meta name="twitter:image" content="https://www.luizpaes.dev/assets/img/og-image-v1.png">
+  <link rel="alternate" type="application/rss+xml" title="Luiz Paes — Blog" href="/blog/feed.xml">
   <link rel="preload" href="/assets/fonts/geist-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <title>Contact | Luiz Paes</title>
@@ -176,6 +180,42 @@
     .nav a:focus-visible {
       color: var(--accent-bright);
     }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      margin-right: -8px;
+      color: var(--border-strong);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .lang-switch a,
+    .lang-switch [aria-current="true"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 2px;
+      color: var(--body);
+      text-decoration: none;
+    }
+
+    .lang-switch [aria-current="true"] {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .lang-switch a:hover,
+    .lang-switch a:focus-visible {
+      color: var(--accent-bright);
+    }
+
+    .lang-switch a:focus-visible { outline-offset: -2px; }
 
     .main {
       width: min(100%, 640px);
@@ -353,6 +393,9 @@
       .bar-inner { min-height: 56px; }
       .brand { font-size: 16px; }
       .nav a { min-height: 44px; }
+      .nav { order: 3; width: 100%; }
+      .lang-switch a,
+      .lang-switch [aria-current="true"] { min-height: 44px; }
       .main {
         justify-content: flex-start;
         padding: 32px 16px 38px;
@@ -376,8 +419,14 @@
         <nav class="nav" aria-label="Primary navigation">
           <a href="/">Home</a>
           <a href="/projects">Projects</a>
+          <a href="/blog">Blog</a>
           <a href="/contact" aria-current="page">Contact</a>
         </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <span aria-current="true">EN</span>
+          <span aria-hidden="true">|</span>
+          <a href="/pt/contact" hreflang="pt-BR" lang="pt-BR" aria-label="Português (PT)">PT</a>
+        </div>
       </div>
     </header>
 

@@ -7,6 +7,10 @@
   <title>Luiz Paes | Software Developer</title>
   <meta name="description" content="Luiz Paes is a software developer building small, sharp software and open-source tools like KLyric and HomeStock.">
   <link rel="canonical" href="https://www.luizpaes.dev/">
+  <link rel="alternate" hreflang="en" href="https://www.luizpaes.dev/">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.luizpaes.dev/pt">
+  <link rel="alternate" hreflang="x-default" href="https://www.luizpaes.dev/">
+  <link rel="alternate" type="application/rss+xml" title="Luiz Paes — Blog" href="/blog/feed.xml">
   <link rel="preload" href="/assets/fonts/geist-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:site_name" content="Luiz Paes">
@@ -81,6 +85,18 @@
     button:focus-visible {
       outline: 2px solid var(--accent-bright);
       outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
     }
 
     .skip-link {
@@ -179,6 +195,42 @@
     .nav a:focus-visible {
       color: var(--accent-bright);
     }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      margin-right: -8px;
+      color: var(--border-strong);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .lang-switch a,
+    .lang-switch [aria-current="true"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 2px;
+      color: var(--body);
+      text-decoration: none;
+    }
+
+    .lang-switch [aria-current="true"] {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .lang-switch a:hover,
+    .lang-switch a:focus-visible {
+      color: var(--accent-bright);
+    }
+
+    .lang-switch a:focus-visible { outline-offset: -2px; }
 
     .main {
       width: min(100%, 640px);
@@ -368,6 +420,9 @@
       .bar-inner { min-height: 56px; }
       .brand { font-size: 16px; }
       .nav a { min-height: 44px; }
+      .nav { order: 3; width: 100%; }
+      .lang-switch a,
+      .lang-switch [aria-current="true"] { min-height: 44px; }
       .main { justify-content: flex-start; padding: 32px 16px 38px; }
       .profile { padding: 24px 20px 20px; }
       .avatar { width: 56px; height: 56px; }
@@ -391,8 +446,14 @@
         <nav class="nav" aria-label="Primary navigation">
           <a href="/" aria-current="page">Home</a>
           <a href="/projects">Projects</a>
+          <a href="/blog">Blog</a>
           <a href="/contact">Contact</a>
         </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <span aria-current="true">EN</span>
+          <span aria-hidden="true">|</span>
+          <a href="/pt" hreflang="pt-BR" lang="pt-BR" aria-label="Português (PT)">PT</a>
+        </div>
       </div>
     </header>
 

@@ -1,0 +1,1704 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131313">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Blog Studio | luizpaes.dev</title>
+  <link rel="preload" href="/assets/fonts/geist-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: "Geist";
+      src: url("/assets/fonts/geist-latin-v1.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #131313;
+      --canvas: #0e0e0e;
+      --surface: #111827;
+      --surface-2: #201f1f;
+      --accent: #06b6d4;
+      --accent-bright: #4cd7f6;
+      --headline: #e5e2e1;
+      --body: #bcc9cd;
+      --muted: rgba(188, 201, 205, 0.65);
+      --border: #3d494c;
+      --border-strong: #5a6c72;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--body);
+      font-family: "Geist", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 2px;
+    }
+
+    .app {
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: 56px 1fr;
+      overflow: hidden;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 16px;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-left,
+    .top-center,
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-bright);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      flex: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge.tailnet {
+      border-color: rgba(6, 182, 212, 0.5);
+      color: var(--accent-bright);
+      background: rgba(6, 182, 212, 0.08);
+    }
+
+    .badge.dirty {
+      border-color: rgba(251, 191, 36, 0.5);
+      color: var(--warn);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    .badge.saved {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--ok);
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    /* Segmented mode buttons */
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--body);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .segmented button + button {
+      border-left: 1px solid var(--border);
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--accent-bright);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--headline);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent-bright);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--accent-bright);
+      border-color: var(--accent-bright);
+      color: #003640;
+      font-weight: 700;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #00232a;
+    }
+
+    .btn.danger {
+      border-color: rgba(248, 113, 113, 0.45);
+      color: var(--danger);
+      background: transparent;
+    }
+
+    .btn.danger:hover:not(:disabled) {
+      border-color: var(--danger);
+      background: rgba(248, 113, 113, 0.1);
+    }
+
+    .btn.icon-only {
+      padding: 6px 8px;
+      min-width: 34px;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Main layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      background: var(--canvas);
+      border-right: 1px solid var(--border);
+      min-height: 0;
+    }
+
+    .sidebar-top {
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-input,
+    .field-input,
+    .field-select {
+      width: 100%;
+      padding: 7px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--headline);
+      font-size: 13px;
+    }
+
+    .search-input:focus,
+    .field-input:focus,
+    .field-select:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-tabs button {
+      padding: 8px 4px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .filter-tabs button[aria-pressed="true"] {
+      color: var(--accent-bright);
+      border-bottom-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .post-list {
+      overflow-y: auto;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .post-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-item button {
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 4px;
+    }
+
+    .post-item button:hover {
+      background: var(--surface-2);
+    }
+
+    .post-item button[aria-current="true"] {
+      background: var(--surface);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .post-item-title {
+      color: var(--headline);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .post-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+    }
+
+    .status-pill.published {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--ok);
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    .status-pill.draft {
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--warn);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    .sidebar-empty {
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .sidebar-footer {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .sidebar-footer a {
+      color: var(--accent-bright);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .sidebar-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Editor Main */
+    .editor-shell {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      min-height: 0;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .meta-panel {
+      background: var(--canvas);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .meta-top-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .title-input {
+      width: 100%;
+      padding: 6px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--headline);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .title-input:focus {
+      border-color: var(--accent);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr 0.9fr 0.7fr 1.2fr;
+      gap: 8px;
+    }
+
+    .meta-grid.collapsed {
+      display: none;
+    }
+
+    .field {
+      display: grid;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .meta-desc-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .meta-desc-row.collapsed {
+      display: none;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tb-btn {
+      padding: 4px 8px;
+      min-height: 28px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--body);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tb-btn:hover {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--accent-bright);
+    }
+
+    .tb-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    .editor-stats {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* Panes */
+    .panes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .panes[data-mode="write"] {
+      grid-template-columns: 1fr;
+    }
+
+    .panes[data-mode="write"] .preview-pane {
+      display: none;
+    }
+
+    .panes[data-mode="preview"] {
+      grid-template-columns: 1fr;
+    }
+
+    .panes[data-mode="preview"] .write-pane {
+      display: none;
+    }
+
+    .write-pane {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      border-right: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .panes[data-mode="write"] .write-pane {
+      border-right: 0;
+    }
+
+    .md-editor {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      padding: 20px 24px;
+      border: 0;
+      resize: none;
+      background: transparent;
+      color: var(--headline);
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.75;
+      tab-size: 2;
+    }
+
+    .md-editor:focus {
+      outline: none;
+    }
+
+    .drop-overlay {
+      position: absolute;
+      inset: 8px;
+      display: none;
+      place-items: center;
+      border: 2px dashed var(--accent-bright);
+      background: rgba(14, 14, 14, 0.9);
+      color: var(--accent-bright);
+      font-weight: 700;
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .write-pane.dragging .drop-overlay {
+      display: grid;
+    }
+
+    .preview-pane {
+      display: grid;
+      grid-template-rows: 34px 1fr;
+      min-height: 0;
+      background: #0a0a0a;
+    }
+
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .preview-frame-wrap {
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      background: #090909;
+      min-height: 0;
+    }
+
+    .preview-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--bg);
+    }
+
+    .preview-frame.mobile-view {
+      width: 390px;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    /* Modal */
+    dialog {
+      width: min(560px, calc(100vw - 32px));
+      padding: 0;
+      background: var(--canvas);
+      color: var(--body);
+      border: 1px solid var(--border-strong);
+      border-radius: 0;
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+    }
+
+    .modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-bar h2 {
+      margin: 0;
+      font-size: 14px;
+      color: var(--headline);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .modal-body {
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .git-files {
+      max-height: 160px;
+      overflow-y: auto;
+      margin: 0;
+      padding: 8px 10px;
+      list-style: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .git-files li {
+      display: flex;
+      gap: 8px;
+      padding: 2px 0;
+    }
+
+    .git-code {
+      color: var(--accent-bright);
+      font-weight: 700;
+      min-width: 22px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--headline);
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .deploy-log {
+      padding: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      display: none;
+    }
+
+    .deploy-log.visible {
+      display: block;
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 200;
+      display: grid;
+      gap: 8px;
+      max-width: min(360px, calc(100vw - 32px));
+    }
+
+    .toast {
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      color: var(--headline);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .toast.error {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .toast.ok {
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    @media (max-width: 960px) {
+      .meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .top-center {
+        display: none;
+      }
+      .badge.tailnet {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+        position: relative;
+      }
+      .sidebar {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: min(300px, 85vw);
+        z-index: 40;
+        transform: translateX(-100%);
+        transition: transform 0.15s ease;
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .panes {
+        grid-template-columns: 1fr;
+      }
+      .panes[data-mode="split"] .preview-pane {
+        display: none;
+      }
+      .panes[data-mode="split"] .write-pane {
+        border-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="top-left">
+        <button id="menu-toggle" class="btn icon-only menu-toggle" type="button" aria-label="Toggle posts list">☰</button>
+        <a class="brand" href="/">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m7 9 3 3-3 3"/><path d="M12 15h5"/></svg>
+          <span>luizpaes.dev / studio</span>
+        </a>
+        <span id="tailnet-badge" class="badge tailnet"><span class="dot-live"></span>Tailnet only</span>
+      </div>
+
+      <div class="top-center">
+        <div class="segmented" role="group" aria-label="Editor layout">
+          <button type="button" data-view="split" aria-pressed="true">Split</button>
+          <button type="button" data-view="write" aria-pressed="false">Write</button>
+          <button type="button" data-view="preview" aria-pressed="false">Preview</button>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <span id="save-state" class="badge saved">Saved</span>
+        <button id="btn-mobile-preview" class="btn" type="button" style="display:none">Preview</button>
+        <button id="btn-save" class="btn" type="button" title="Save post and rebuild static HTML (Ctrl/Cmd+S)">Save</button>
+        <button id="btn-publish" class="btn primary" type="button">Publish &amp; Push</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside id="sidebar" class="sidebar" aria-label="Posts">
+        <div class="sidebar-top">
+          <button id="btn-new" class="btn primary" type="button">+ New Post</button>
+          <input id="search-posts" class="search-input" type="search" placeholder="Filter posts..." aria-label="Filter posts">
+        </div>
+        <div class="filter-tabs" role="group" aria-label="Filter by status">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="draft" aria-pressed="false">Drafts</button>
+          <button type="button" data-filter="published" aria-pressed="false">Live</button>
+        </div>
+        <ul id="post-list" class="post-list"></ul>
+        <div class="sidebar-footer">
+          <a href="/site/blog" target="_blank" rel="noopener">Preview /blog ↗</a>
+          <a href="/site/pt/blog" target="_blank" rel="noopener">/pt/blog ↗</a>
+          <button id="btn-rebuild" class="tb-btn" type="button" title="Rebuild static site files">Rebuild</button>
+        </div>
+      </aside>
+
+      <main class="editor-shell">
+        <section class="meta-panel" aria-label="Post metadata">
+          <div class="meta-top-row">
+            <input id="field-title" class="title-input" type="text" placeholder="Post title...">
+            <select id="field-status" class="field-select" aria-label="Post status" style="width:auto">
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+            </select>
+            <button id="btn-toggle-meta" class="btn" type="button" aria-expanded="true">Meta ▾</button>
+          </div>
+
+          <div id="meta-grid" class="meta-grid">
+            <div class="field">
+              <label for="field-slug">Slug (/blog/...)</label>
+              <input id="field-slug" class="field-input" type="text" placeholder="my-post-slug">
+            </div>
+            <div class="field">
+              <label for="field-date">Date</label>
+              <input id="field-date" class="field-input" type="date">
+            </div>
+            <div class="field">
+              <label for="field-updated">Updated</label>
+              <input id="field-updated" class="field-input" type="date">
+            </div>
+            <div class="field">
+              <label for="field-lang">Lang</label>
+              <select id="field-lang" class="field-select">
+                <option value="en">en</option>
+                <option value="pt-BR">pt-BR</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="field-tags">Tags (comma)</label>
+              <input id="field-tags" class="field-input" type="text" placeholder="linux, devops, tools">
+            </div>
+          </div>
+
+          <div id="meta-desc-row" class="meta-desc-row">
+            <div class="field">
+              <label for="field-description">Description (SEO &amp; listing excerpt)</label>
+              <input id="field-description" class="field-input" type="text" placeholder="One concise sentence summarizing the post.">
+            </div>
+            <button id="btn-delete" class="btn danger" type="button">Delete</button>
+          </div>
+        </section>
+
+        <div class="toolbar" role="toolbar" aria-label="Markdown formatting">
+          <div class="toolbar-group">
+            <button class="tb-btn" type="button" data-md="h2" title="Heading 2">H2</button>
+            <button class="tb-btn" type="button" data-md="h3" title="Heading 3">H3</button>
+            <span class="tb-sep" aria-hidden="true"></span>
+            <button class="tb-btn" type="button" data-md="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+            <button class="tb-btn" type="button" data-md="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+            <button class="tb-btn" type="button" data-md="code" title="Inline code">&lt;/&gt;</button>
+            <button class="tb-btn" type="button" data-md="codeblock" title="Code block">```</button>
+            <span class="tb-sep" aria-hidden="true"></span>
+            <button class="tb-btn" type="button" data-md="quote" title="Blockquote">“</button>
+            <button class="tb-btn" type="button" data-md="list" title="Bullet list">• List</button>
+            <button class="tb-btn" type="button" data-md="link" title="Link (Ctrl+K)">Link</button>
+            <button class="tb-btn" type="button" id="btn-upload-img" title="Upload image (or paste / drag-and-drop)">Image</button>
+            <input id="file-upload" type="file" accept="image/webp,image/png,image/jpeg,image/gif,image/avif" hidden>
+          </div>
+          <span id="editor-stats" class="editor-stats">0 words · 1 min read</span>
+        </div>
+
+        <div id="panes" class="panes" data-mode="split">
+          <div id="write-pane" class="write-pane">
+            <textarea id="field-body" class="md-editor" spellcheck="true" placeholder="Write in Markdown... (drag-and-drop or paste images to upload into /assets/img/blog/)"></textarea>
+            <div class="drop-overlay">Drop image to upload to /assets/img/blog/</div>
+          </div>
+
+          <div class="preview-pane">
+            <div class="preview-bar">
+              <span id="preview-label">Live Terminal Monolith Preview</span>
+              <div class="toolbar-group">
+                <button id="btn-vp-desktop" class="tb-btn" type="button">Desktop</button>
+                <button id="btn-vp-mobile" class="tb-btn" type="button">Mobile</button>
+              </div>
+            </div>
+            <div class="preview-frame-wrap">
+              <iframe id="preview-frame" class="preview-frame" title="Post live preview" sandbox="allow-same-origin"></iframe>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="publish-dialog" aria-labelledby="publish-title">
+    <div class="modal-bar">
+      <h2 id="publish-title">Publish &amp; Deploy</h2>
+      <button id="btn-close-publish" class="tb-btn" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="publish-draft-notice" style="display:none">
+        <label class="checkbox-row">
+          <input id="chk-publish-current" type="checkbox" checked>
+          <span>Set current post status to <strong>Published</strong> before building</span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="commit-message">Commit message</label>
+        <input id="commit-message" class="field-input" type="text" placeholder="blog: publish post">
+      </div>
+
+      <div class="field">
+        <label>Git working tree (<span id="git-branch">main</span>)</label>
+        <ul id="git-files" class="git-files"></ul>
+      </div>
+
+      <label class="checkbox-row">
+        <input id="chk-include-site" type="checkbox">
+        <span>Also include core site files (index, projects, contact, 404, vercel.json, studio)</span>
+      </label>
+
+      <label class="checkbox-row">
+        <input id="chk-push-remote" type="checkbox" checked>
+        <span>Push to <code>origin</code> (triggers automatic Vercel deploy)</span>
+      </label>
+
+      <pre id="deploy-log" class="deploy-log"></pre>
+    </div>
+    <div class="modal-actions">
+      <button id="btn-cancel-publish" class="btn" type="button">Cancel</button>
+      <button id="btn-confirm-publish" class="btn primary" type="button">Commit &amp; Push</button>
+    </div>
+  </dialog>
+
+  <div id="toasts" class="toast-region" aria-live="polite"></div>
+
+  <script>
+    const state = {
+      posts: [],
+      filter: "all",
+      search: "",
+      currentSlug: null, // persisted slug on disk (null if unsaved new post)
+      slugManuallyEdited: false,
+      dirty: false,
+      viewMode: "split",
+      previewTimer: null,
+      info: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    const els = {
+      sidebar: $("sidebar"),
+      menuToggle: $("menu-toggle"),
+      postList: $("post-list"),
+      search: $("search-posts"),
+      tailnetBadge: $("tailnet-badge"),
+      saveState: $("save-state"),
+      btnNew: $("btn-new"),
+      btnSave: $("btn-save"),
+      btnPublish: $("btn-publish"),
+      btnRebuild: $("btn-rebuild"),
+      btnDelete: $("btn-delete"),
+      btnToggleMeta: $("btn-toggle-meta"),
+      btnMobilePreview: $("btn-mobile-preview"),
+      metaGrid: $("meta-grid"),
+      metaDescRow: $("meta-desc-row"),
+      title: $("field-title"),
+      slug: $("field-slug"),
+      status: $("field-status"),
+      date: $("field-date"),
+      updated: $("field-updated"),
+      lang: $("field-lang"),
+      tags: $("field-tags"),
+      description: $("field-description"),
+      body: $("field-body"),
+      stats: $("editor-stats"),
+      panes: $("panes"),
+      writePane: $("write-pane"),
+      previewFrame: $("preview-frame"),
+      previewLabel: $("preview-label"),
+      btnVpDesktop: $("btn-vp-desktop"),
+      btnVpMobile: $("btn-vp-mobile"),
+      btnUploadImg: $("btn-upload-img"),
+      fileUpload: $("file-upload"),
+      publishDialog: $("publish-dialog"),
+      publishDraftNotice: $("publish-draft-notice"),
+      chkPublishCurrent: $("chk-publish-current"),
+      commitMessage: $("commit-message"),
+      gitBranch: $("git-branch"),
+      gitFiles: $("git-files"),
+      chkIncludeSite: $("chk-include-site"),
+      chkPushRemote: $("chk-push-remote"),
+      deployLog: $("deploy-log"),
+      btnClosePublish: $("btn-close-publish"),
+      btnCancelPublish: $("btn-cancel-publish"),
+      btnConfirmPublish: $("btn-confirm-publish"),
+      toasts: $("toasts"),
+    };
+
+    function toast(message, kind = "info") {
+      const div = document.createElement("div");
+      div.className = `toast ${kind}`;
+      div.textContent = message;
+      els.toasts.appendChild(div);
+      setTimeout(() => div.remove(), 4200);
+    }
+
+    function slugify(str) {
+      return String(str || "")
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 100);
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    async function api(path, options = {}) {
+      const headers = new Headers(options.headers || {});
+      if (options.method && options.method !== "GET") {
+        headers.set("X-Studio-Request", "1");
+      }
+      const res = await fetch(path, { ...options, headers });
+      const contentType = res.headers.get("content-type") || "";
+      if (contentType.includes("application/json")) {
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        return data;
+      }
+      const text = await res.text();
+      if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
+      return text;
+    }
+
+    function setDirty(dirty) {
+      state.dirty = dirty;
+      els.saveState.textContent = dirty ? "Unsaved" : "Saved";
+      els.saveState.className = `badge ${dirty ? "dirty" : "saved"}`;
+    }
+
+    function updateStats() {
+      const words = (els.body.value.trim().match(/\S+/g) || []).length;
+      const mins = Math.max(1, Math.round(words / 200));
+      els.stats.textContent = `${words} words · ~${mins} min read`;
+    }
+
+    function currentFormPayload() {
+      return {
+        title: els.title.value.trim(),
+        slug: slugify(els.slug.value.trim() || els.title.value.trim()),
+        status: els.status.value,
+        date: els.date.value || todayISO(),
+        updated: els.updated.value || "",
+        lang: els.lang.value || "en",
+        tags: els.tags.value
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean),
+        description: els.description.value.trim(),
+        body: els.body.value,
+      };
+    }
+
+    function schedulePreview() {
+      clearTimeout(state.previewTimer);
+      state.previewTimer = setTimeout(refreshPreview, 220);
+    }
+
+    async function refreshPreview() {
+      try {
+        const payload = currentFormPayload();
+        const html = await api("/api/preview", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        els.previewFrame.srcdoc = html;
+        els.previewLabel.textContent = `/blog/${payload.slug || "preview"} (${payload.status})`;
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderPostList() {
+      els.postList.innerHTML = "";
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.posts.filter((p) => {
+        if (state.filter !== "all" && p.status !== state.filter) return false;
+        if (!q) return true;
+        return (
+          p.title.toLowerCase().includes(q) ||
+          p.slug.toLowerCase().includes(q) ||
+          (p.tags || []).some((t) => t.toLowerCase().includes(q))
+        );
+      });
+
+      if (filtered.length === 0) {
+        const li = document.createElement("li");
+        li.className = "sidebar-empty";
+        li.textContent = state.posts.length === 0 ? "No posts yet. Create your first one." : "No matching posts.";
+        els.postList.appendChild(li);
+        return;
+      }
+
+      for (const post of filtered) {
+        const li = document.createElement("li");
+        li.className = "post-item";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-current", String(post.slug === state.currentSlug));
+
+        const title = document.createElement("span");
+        title.className = "post-item-title";
+        title.textContent = post.title || post.slug;
+
+        const meta = document.createElement("span");
+        meta.className = "post-item-meta";
+
+        const pill = document.createElement("span");
+        pill.className = `status-pill ${post.status}`;
+        pill.textContent = post.status === "published" ? "live" : "draft";
+
+        const date = document.createElement("span");
+        date.textContent = post.date || "";
+
+        const rt = document.createElement("span");
+        rt.textContent = `${post.readingTime || 1}m`;
+
+        meta.append(pill, date, rt);
+        btn.append(title, meta);
+        btn.addEventListener("click", () => {
+          if (state.dirty && !confirm("Discard unsaved changes?")) return;
+          loadPostIntoForm(post);
+          els.sidebar.classList.remove("open");
+        });
+
+        li.appendChild(btn);
+        els.postList.appendChild(li);
+      }
+    }
+
+    function loadPostIntoForm(post) {
+      state.currentSlug = post.slug;
+      state.slugManuallyEdited = true;
+      els.title.value = post.title || "";
+      els.slug.value = post.slug || "";
+      els.status.value = post.status === "published" ? "published" : "draft";
+      els.date.value = post.date || todayISO();
+      els.updated.value = post.updated || "";
+      els.lang.value = post.lang || "en";
+      els.tags.value = (post.tags || []).join(", ");
+      els.description.value = post.description || "";
+      els.body.value = post.body || "";
+      els.btnDelete.disabled = false;
+      setDirty(false);
+      updateStats();
+      renderPostList();
+      refreshPreview();
+    }
+
+    function startNewPost() {
+      if (state.dirty && !confirm("Discard unsaved changes?")) return;
+      state.currentSlug = null;
+      state.slugManuallyEdited = false;
+      els.title.value = "";
+      els.slug.value = "";
+      els.status.value = "draft";
+      els.date.value = todayISO();
+      els.updated.value = "";
+      els.lang.value = "en";
+      els.tags.value = "";
+      els.description.value = "";
+      els.body.value = "";
+      els.btnDelete.disabled = true;
+      setDirty(false);
+      updateStats();
+      renderPostList();
+      refreshPreview();
+      els.title.focus();
+      els.sidebar.classList.remove("open");
+    }
+
+    async function loadPosts(selectSlug = null) {
+      const [{ posts }, info] = await Promise.all([api("/api/posts"), api("/api/info")]);
+      state.posts = posts;
+      state.info = info;
+
+      const userLabel = info.tailscaleUser?.login || info.tailscaleDns || "Tailnet only";
+      els.tailnetBadge.innerHTML = `<span class="dot-live"></span>${escapeText(userLabel)}`;
+
+      const changesCount = info.git?.changes?.length || 0;
+      els.btnPublish.textContent = changesCount > 0 ? `Publish & Push (${changesCount})` : "Publish & Push";
+
+      const target =
+        (selectSlug && posts.find((p) => p.slug === selectSlug)) ||
+        (state.currentSlug && posts.find((p) => p.slug === state.currentSlug)) ||
+        posts[0];
+
+      if (target) {
+        loadPostIntoForm(target);
+      } else {
+        startNewPost();
+      }
+    }
+
+    function escapeText(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      })[c]);
+    }
+
+    async function savePost(overrideStatus = null) {
+      const payload = currentFormPayload();
+      if (overrideStatus) {
+        payload.status = overrideStatus;
+        els.status.value = overrideStatus;
+      }
+      if (!payload.title) {
+        toast("Add a post title before saving.", "error");
+        els.title.focus();
+        return null;
+      }
+      if (!payload.slug) {
+        toast("Provide a valid URL slug.", "error");
+        els.slug.focus();
+        return null;
+      }
+
+      els.saveState.textContent = "Saving...";
+      els.btnSave.disabled = true;
+
+      try {
+        const res = await api(`/api/posts/${encodeURIComponent(payload.slug)}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...payload,
+            previousSlug: state.currentSlug,
+          }),
+        });
+
+        state.currentSlug = res.post.slug;
+        els.slug.value = res.post.slug;
+        state.slugManuallyEdited = true;
+        els.btnDelete.disabled = false;
+
+        // Refresh post list without losing focus
+        const { posts } = await api("/api/posts");
+        state.posts = posts;
+        setDirty(false);
+        renderPostList();
+        refreshPreview();
+
+        const changesCount = res.git?.changes?.length || 0;
+        els.btnPublish.textContent = changesCount > 0 ? `Publish & Push (${changesCount})` : "Publish & Push";
+
+        toast(`Saved "${res.post.title}" (${res.build.publishedCount} live).`, "ok");
+        return res;
+      } catch (err) {
+        setDirty(true);
+        toast(err.message || "Failed to save post", "error");
+        return null;
+      } finally {
+        els.btnSave.disabled = false;
+      }
+    }
+
+    async function deleteCurrentPost() {
+      if (!state.currentSlug) return;
+      if (!confirm(`Delete "${els.title.value || state.currentSlug}" permanently?`)) return;
+
+      try {
+        await api(`/api/posts/${encodeURIComponent(state.currentSlug)}`, { method: "DELETE" });
+        toast(`Deleted "${state.currentSlug}".`, "ok");
+        state.currentSlug = null;
+        setDirty(false);
+        await loadPosts();
+      } catch (err) {
+        toast(err.message || "Failed to delete post", "error");
+      }
+    }
+
+    function insertMarkdown(kind) {
+      const ta = els.body;
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      const selected = ta.value.slice(start, end);
+      let replacement = "";
+      let cursorOffset = 0;
+
+      switch (kind) {
+        case "h2":
+          replacement = `\n## ${selected || "Section heading"}\n`;
+          cursorOffset = replacement.length;
+          break;
+        case "h3":
+          replacement = `\n### ${selected || "Subsection"}\n`;
+          cursorOffset = replacement.length;
+          break;
+        case "bold":
+          replacement = `**${selected || "bold text"}**`;
+          cursorOffset = selected ? replacement.length : 2;
+          break;
+        case "italic":
+          replacement = `*${selected || "italic text"}*`;
+          cursorOffset = selected ? replacement.length : 1;
+          break;
+        case "code":
+          replacement = `\`${selected || "code"}\``;
+          cursorOffset = selected ? replacement.length : 1;
+          break;
+        case "codeblock":
+          replacement = `\n\`\`\`ts\n${selected || "// code here"}\n\`\`\`\n`;
+          cursorOffset = replacement.length;
+          break;
+        case "quote":
+          replacement = `\n> ${selected || "Quote..."}\n`;
+          cursorOffset = replacement.length;
+          break;
+        case "list":
+          replacement = `\n- ${selected || "Item"}\n`;
+          cursorOffset = replacement.length;
+          break;
+        case "link":
+          replacement = `[${selected || "link text"}](https://)`;
+          cursorOffset = replacement.length - 1;
+          break;
+      }
+
+      ta.setRangeText(replacement, start, end, "end");
+      if (!selected && (kind === "bold" || kind === "italic" || kind === "code")) {
+        ta.setSelectionRange(start + cursorOffset, start + replacement.length - cursorOffset);
+      }
+      ta.focus();
+      onFieldMutated();
+    }
+
+    async function uploadImageFile(file) {
+      const slug = slugify(els.slug.value || els.title.value) || "post";
+      const form = new FormData();
+      form.append("file", file);
+      form.append("slug", slug);
+
+      toast(`Uploading ${file.name || "image"}...`);
+      try {
+        const res = await api("/api/images", { method: "POST", body: form });
+        const ta = els.body;
+        const pos = ta.selectionStart ?? ta.value.length;
+        const snippet = `\n${res.markdown}\n`;
+        ta.setRangeText(snippet, pos, ta.selectionEnd ?? pos, "end");
+        ta.focus();
+        onFieldMutated();
+        toast(`Uploaded ${res.filename}`, "ok");
+      } catch (err) {
+        toast(err.message || "Image upload failed", "error");
+      }
+    }
+
+    async function openPublishModal() {
+      // Save unsaved edits first (keeping current status)
+      if (state.dirty && els.title.value.trim()) {
+        const saved = await savePost();
+        if (!saved) return;
+      }
+
+      const isDraft = els.status.value === "draft" && Boolean(els.title.value.trim());
+      els.publishDraftNotice.style.display = isDraft ? "block" : "none";
+      els.chkPublishCurrent.checked = isDraft;
+
+      const slug = slugify(els.slug.value || els.title.value);
+      els.commitMessage.value = slug
+        ? `blog: ${isDraft ? "publish" : "update"} ${slug}`
+        : "blog: update posts";
+
+      els.deployLog.classList.remove("visible");
+      els.deployLog.textContent = "";
+
+      try {
+        const { git } = await api("/api/git/status");
+        els.gitBranch.textContent = git.branch;
+        els.gitFiles.innerHTML = "";
+        if (git.changes.length === 0) {
+          const li = document.createElement("li");
+          li.textContent = "Working tree clean (saving/publishing will generate changes).";
+          els.gitFiles.appendChild(li);
+        } else {
+          let hasCoreSiteChanges = false;
+          for (const item of git.changes) {
+            const li = document.createElement("li");
+            const code = document.createElement("span");
+            code.className = "git-code";
+            code.textContent = item.status;
+            const p = document.createElement("span");
+            p.textContent = item.path;
+            li.append(code, p);
+            els.gitFiles.appendChild(li);
+            if (/^(index|projects|contact|404)\.html$|^pt\/(index|projects|contact)\.html$|^vercel\.json$|^\.vercelignore$|^AGENTS\.md$|^studio\//.test(item.path)) {
+              hasCoreSiteChanges = true;
+            }
+          }
+          els.chkIncludeSite.checked = hasCoreSiteChanges;
+        }
+      } catch (err) {
+        toast(err.message || "Could not read git status", "error");
+      }
+
+      els.publishDialog.showModal();
+    }
+
+    async function confirmPublish() {
+      els.btnConfirmPublish.disabled = true;
+      els.deployLog.classList.add("visible");
+      els.deployLog.textContent = "Building static blog...";
+
+      try {
+        if (els.publishDraftNotice.style.display !== "none" && els.chkPublishCurrent.checked) {
+          const saved = await savePost("published");
+          if (!saved) {
+            els.btnConfirmPublish.disabled = false;
+            return;
+          }
+        }
+
+        els.deployLog.textContent = "Committing & pushing to GitHub...";
+        const res = await api("/api/publish", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            commitMessage: els.commitMessage.value.trim(),
+            push: els.chkPushRemote.checked,
+            includeSiteFiles: els.chkIncludeSite.checked,
+          }),
+        });
+
+        const lines = [
+          `Build: ${res.build.publishedCount} published, ${res.build.draftCount} drafts`,
+          res.committed
+            ? `Commit: ${res.commitHash} (${res.stagedFiles.length} file${res.stagedFiles.length === 1 ? "" : "s"})`
+            : "Commit: nothing new to commit",
+          res.pushed ? `Push: success → Vercel deploy triggered` : "Push: skipped (local commit only)",
+        ];
+        if (res.pushOutput) lines.push("", res.pushOutput);
+        els.deployLog.textContent = lines.join("\n");
+
+        const changesCount = res.git?.changes?.length || 0;
+        els.btnPublish.textContent = changesCount > 0 ? `Publish & Push (${changesCount})` : "Publish & Push";
+        toast(res.pushed ? "Published & pushed to origin!" : "Changes committed locally.", "ok");
+      } catch (err) {
+        els.deployLog.textContent = `Error: ${err.message}`;
+        toast(err.message || "Publish failed", "error");
+      } finally {
+        els.btnConfirmPublish.disabled = false;
+      }
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      els.panes.dataset.mode = mode;
+      document.querySelectorAll(".segmented button").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.view === mode));
+      });
+      els.btnMobilePreview.textContent = mode === "preview" ? "Write" : "Preview";
+      if (mode !== "write") refreshPreview();
+    }
+
+    function onFieldMutated() {
+      setDirty(true);
+      updateStats();
+      schedulePreview();
+    }
+
+    // Event bindings
+    els.title.addEventListener("input", () => {
+      if (!state.slugManuallyEdited) {
+        els.slug.value = slugify(els.title.value);
+      }
+      onFieldMutated();
+    });
+
+    els.slug.addEventListener("input", () => {
+      state.slugManuallyEdited = true;
+      onFieldMutated();
+    });
+
+    [els.status, els.date, els.updated, els.lang, els.tags, els.description, els.body].forEach((el) => {
+      el.addEventListener("input", onFieldMutated);
+      el.addEventListener("change", onFieldMutated);
+    });
+
+    // Tab indentation in textarea
+    els.body.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const start = els.body.selectionStart;
+        els.body.setRangeText("  ", start, els.body.selectionEnd, "end");
+        onFieldMutated();
+      }
+    });
+
+    // Paste image support
+    els.body.addEventListener("paste", (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith("image/")) {
+          const file = item.getAsFile();
+          if (file) {
+            e.preventDefault();
+            uploadImageFile(file);
+            return;
+          }
+        }
+      }
+    });
+
+    // Drag-and-drop image upload
+    ["dragenter", "dragover"].forEach((evt) => {
+      els.writePane.addEventListener(evt, (e) => {
+        e.preventDefault();
+        els.writePane.classList.add("dragging");
+      });
+    });
+    ["dragleave", "drop"].forEach((evt) => {
+      els.writePane.addEventListener(evt, (e) => {
+        e.preventDefault();
+        els.writePane.classList.remove("dragging");
+      });
+    });
+    els.writePane.addEventListener("drop", (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (file && file.type.startsWith("image/")) {
+        uploadImageFile(file);
+      }
+    });
+
+    els.btnUploadImg.addEventListener("click", () => els.fileUpload.click());
+    els.fileUpload.addEventListener("change", () => {
+      const file = els.fileUpload.files?.[0];
+      if (file) uploadImageFile(file);
+      els.fileUpload.value = "";
+    });
+
+    document.querySelectorAll("[data-md]").forEach((btn) => {
+      btn.addEventListener("click", () => insertMarkdown(btn.dataset.md));
+    });
+
+    document.querySelectorAll(".segmented button").forEach((btn) => {
+      btn.addEventListener("click", () => setViewMode(btn.dataset.view));
+    });
+
+    document.querySelectorAll(".filter-tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll(".filter-tabs button").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        renderPostList();
+      });
+    });
+
+    els.search.addEventListener("input", () => {
+      state.search = els.search.value;
+      renderPostList();
+    });
+
+    els.btnNew.addEventListener("click", startNewPost);
+    els.btnSave.addEventListener("click", () => savePost());
+    els.btnDelete.addEventListener("click", deleteCurrentPost);
+    els.btnPublish.addEventListener("click", openPublishModal);
+    els.btnConfirmPublish.addEventListener("click", confirmPublish);
+    els.btnClosePublish.addEventListener("click", () => els.publishDialog.close());
+    els.btnCancelPublish.addEventListener("click", () => els.publishDialog.close());
+
+    els.btnRebuild.addEventListener("click", async () => {
+      try {
+        const res = await api("/api/build", { method: "POST" });
+        toast(`Rebuilt site (${res.build.publishedCount} live posts).`, "ok");
+      } catch (err) {
+        toast(err.message || "Rebuild failed", "error");
+      }
+    });
+
+    els.btnToggleMeta.addEventListener("click", () => {
+      const collapsed = els.metaGrid.classList.toggle("collapsed");
+      els.metaDescRow.classList.toggle("collapsed", collapsed);
+      els.btnToggleMeta.setAttribute("aria-expanded", String(!collapsed));
+      els.btnToggleMeta.textContent = collapsed ? "Meta ▸" : "Meta ▾";
+    });
+
+    els.menuToggle.addEventListener("click", () => {
+      els.sidebar.classList.toggle("open");
+    });
+
+    els.btnMobilePreview.addEventListener("click", () => {
+      setViewMode(state.viewMode === "preview" ? "write" : "preview");
+    });
+
+    els.btnVpDesktop.addEventListener("click", () => els.previewFrame.classList.remove("mobile-view"));
+    els.btnVpMobile.addEventListener("click", () => els.previewFrame.classList.add("mobile-view"));
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (!(e.metaKey || e.ctrlKey)) return;
+      const k = e.key.toLowerCase();
+      if (k === "s") {
+        e.preventDefault();
+        savePost();
+      } else if (document.activeElement === els.body) {
+        if (k === "b") { e.preventDefault(); insertMarkdown("bold"); }
+        if (k === "i") { e.preventDefault(); insertMarkdown("italic"); }
+        if (k === "k") { e.preventDefault(); insertMarkdown("link"); }
+      }
+    });
+
+    window.addEventListener("beforeunload", (e) => {
+      if (state.dirty) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    function syncResponsiveControls() {
+      const isNarrow = window.innerWidth <= 960;
+      els.btnMobilePreview.style.display = isNarrow ? "inline-flex" : "none";
+      if (isNarrow && state.viewMode === "split") {
+        setViewMode("write");
+      }
+    }
+    window.addEventListener("resize", syncResponsiveControls);
+    syncResponsiveControls();
+
+    // Boot
+    loadPosts().catch((err) => toast(err.message || "Failed to load posts", "error"));
+  </script>
+</body>
+</html>
